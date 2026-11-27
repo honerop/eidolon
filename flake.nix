@@ -72,6 +72,8 @@
           export EIDOLON_ESPEAK="${pkgs.espeak-ng}/bin/espeak-ng"
           export EIDOLON_FFPROBE="${pkgs.ffmpeg}/bin/ffprobe"
           export EIDOLON_FFMPEG="${pkgs.ffmpeg}/bin/ffmpeg"
+          export EIDOLON_PYTHON="${python}/bin/python3"
+          export EIDOLON_RASTER_SOURCE="${./tools/raster_frames.py}"
           export EIDOLON_RSVG="${pkgs.librsvg}/bin/rsvg-convert"
           export EIDOLON_DIRNAME="${pkgs.coreutils}/bin/dirname"
           export FONTCONFIG_FILE="${fonts}"
