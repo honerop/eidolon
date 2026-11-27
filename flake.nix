@@ -75,6 +75,10 @@
           export EIDOLON_RSVG="${pkgs.librsvg}/bin/rsvg-convert"
           export EIDOLON_PYTHON="${python}/bin/python3"
           export EIDOLON_RASTER_SOURCE="${./tools/raster_frames.py}"
+          export EIDOLON_VECTOR_SOURCE="${./tools/vector_frames.py}"
+          if [ "''${EIDOLON_LEGACY_VECTOR:-0}" = "1" ]; then
+            export EIDOLON_VECTOR_SOURCE=""
+          fi
           export EIDOLON_DIRNAME="${pkgs.coreutils}/bin/dirname"
           export FONTCONFIG_FILE="${fonts}"
           export BABEL_PROCESS_TIMEOUT_MS=1800000
