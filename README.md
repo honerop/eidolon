@@ -241,6 +241,25 @@ any imported media. The math elements are optional, not the central schema.
 Numeric properties can animate with `from`/`to` and
 `start_percent`/`end_percent`.
 
+## Rasterization performance
+
+The normal Nix wrapper uses a bounded parallel pool to convert SVG frames to PNG.
+It hashes the generated SVGs and rasterizes byte-identical frames only once,
+then hard-links their PNGs (or copies them if hard links are unavailable).
+Frame numbering, duration, and the FFmpeg encoding settings remain unchanged.
+By default the worker count is the available CPU count, capped at eight.
+Override it with `EIDOLON_RASTER_JOBS` (1–64):
+
+```sh
+EIDOLON_RASTER_JOBS=8 nix run . -- project.json movie.mp4
+EIDOLON_RASTER_JOBS=1 nix run . -- project.json movie.mp4
+```
+
+A single worker still deduplicates identical frames. The unwrapped Babel
+director retains sequential rasterization when the batch helper is not configured.
+SVG generation, narration, and encoding are separate stages; only SVG-to-PNG
+rasterization uses this pool. Actual speedup depends on the project and hardware.
+
 ## How it works
 
 ```text
