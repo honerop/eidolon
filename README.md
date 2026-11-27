@@ -257,8 +257,14 @@ EIDOLON_RASTER_JOBS=1 nix run . -- project.json movie.mp4
 
 A single worker still deduplicates identical frames. The unwrapped Babel
 director retains sequential rasterization when the batch helper is not configured.
-SVG generation, narration, and encoding are separate stages; only SVG-to-PNG
-rasterization uses this pool. Actual speedup depends on the project and hardware.
+The Nix wrapper also uses a standard-library Python vector backend to generate
+SVGs from the resolved Babel timeline. This avoids building an array containing
+a copy of the complete scene for every frame. The original integer-percentage
+animation semantics are retained: each scene requires at most 101 SVG evaluations,
+with hard links for repeated percentages. The Babel director still controls the
+timeline, narration, media, encoding, and subtitles. Set `EIDOLON_LEGACY_VECTOR=1`
+to compare against the original Babel SVG generator. Rasterization remains
+parallel in either mode. Actual speedup depends on the project and hardware.
 
 ## How it works
 
