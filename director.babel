@@ -66,7 +66,7 @@ voicefile i = workpath concat concat "voice-" pad6 i ".mp3"
 now_text a = if hasfield a "narration" sv a "narration" "" ""
 ttsargs a = a7 "--voice" sv a "voice" "en-US-AndrewNeural" concat "--rate=" sv a "voice_rate" "-5%" "--text" now_text a "--write-media" voicefile iv a "index" 0
 voice_success result = and asbool field result "ok" == asint field field result "value" "code" 0
-fallback_args a = a7 "-v" "en-us" "-s" "155" "-w" voicefile iv a "index" 0 now_text a
+fallback_args a = a7 "-v" sv a "fallback_voice" "en-us" "-s" "155" "-w" voicefile iv a "index" 0 now_text a
 synth_fallback a result = if voice_success result _ ok system_process_run environ "EIDOLON_ESPEAK" fallback_args a
 synth a = if or hasfield a "audio" or == now_text a "" == environ "EIDOLON_SKIP_TTS" "1" _ synth_fallback a system_process_run environ "EIDOLON_EDGE_TTS" ttsargs a
 scene_audio a = if hasfield a "audio" assetpath sv a "audio" "" if or == now_text a "" == environ "EIDOLON_SKIP_TTS" "1" "" voicefile iv a "index" 0
