@@ -94,7 +94,7 @@ pct f total = if <= total 1 100 / * f 100 - total 1
 localpct shape p = if <= iv shape "end_percent" 100 iv shape "start_percent" 0 if >= p iv shape "end_percent" 100 100 0 clamp / * - p iv shape "start_percent" 0 100 - iv shape "end_percent" 100 iv shape "start_percent" 0 0 100
 smooth p = / * p * p - 300 * 2 p 10000
 interp shape key def p = + fromval shape key def / * - toval shape key def fromval shape key def if == sv shape "ease" "" "smooth" smooth p p 100
-animated shape key def frame frames = interp shape key def localpct shape pct frame frames
+animated shape key def frame frames = if or hasfield shape "from" hasfield shape "to" interp shape key def localpct shape pct frame frames baseval shape key def
 paint shape = clr shape "fill" "cyan"
 alpha shape frame frames = if >= animated shape "opacity" 100 frame frames 100 att "opacity" "1" att "opacity" j3 "0." pad2 animated shape "opacity" 100 frame frames ""
 stroke shape = j3 clr shape "stroke" "cyan" nat "stroke-width" iv shape "stroke_width" 3 " stroke-linecap=\"round\" stroke-linejoin=\"round\""
@@ -176,7 +176,8 @@ print "eidolon: rendering scene footage and image backgrounds"
 if has_media ok system_process_run environ "EIDOLON_FFMPEG" media_base_args total_frames _
 if has_media each "media_render" timeline _
 print "eidolon: rasterizing SVG with librsvg"
-each "raster_frame" field frame_state "frames"
+if == environ "EIDOLON_RASTER_SOURCE" "" each "raster_frame" field frame_state "frames" _
+if != environ "EIDOLON_RASTER_SOURCE" "" ok system_process_run environ "EIDOLON_PYTHON" a3 environ "EIDOLON_RASTER_SOURCE" environ "EIDOLON_WORK" str total_frames _
 print "eidolon: encoding H.264 MP4"
 ok system_process_run environ "EIDOLON_FFMPEG" if has_media mixed_output fps ff_video_args fps
 length_ms = / * total_frames 1000 fps
