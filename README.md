@@ -283,6 +283,24 @@ nix flake check -L
 `examples/general-media-smoke.json` exercises actual photo, video and
 audio/media mixing using assets created by GitHub Actions.
 
+## Rendering performance
+
+SVG rasterization runs in a bounded thread pool (up to eight workers by default,
+limited by the available CPUs). Byte-identical SVG frames share a single
+rasterization; duplicate PNGs are hard-linked when possible. Frame numbering,
+resolution, timing, and encoding settings are unchanged. Static vector elements
+also bypass animation interpolation.
+
+Set `EIDOLON_THREADS` to a positive integer to override the worker count:
+
+```sh
+EIDOLON_THREADS=8 nix run . -- project.json movie.mp4
+EIDOLON_THREADS=1 nix run . -- project.json movie.mp4
+```
+
+The Babel director still builds SVG frames serially; the parallel worker pool
+handles external rasterization only. FFmpeg manages its own encoding threads.
+
 ## Current boundaries
 
 This is a basic general renderer, not a full nonlinear video editor. There
