@@ -1,0 +1,5735 @@
+{
+  "width": 1280,
+  "height": 720,
+  "fps": 24,
+  "scenes": [
+    {
+      "duration": 9,
+      "background": "ink",
+      "voice": "pl-PL-MarekNeural",
+      "fallback_voice": "pl",
+      "voice_rate": "-5%",
+      "narration": "Ten robot chce dotrzeć do flagi. Nie wie jednak, gdzie ma jechać. To my podamy mu polecenia w Pythonie.",
+      "elements": [
+        {
+          "kind": "rect",
+          "x": 0,
+          "y": 0,
+          "width": 1280,
+          "height": 8,
+          "fill": "cyan",
+          "radius": 0
+        },
+        {
+          "kind": "text",
+          "x": 58,
+          "y": 54,
+          "value": "PYTHON  /  01",
+          "font_size": 21,
+          "fill": "cyan"
+        },
+        {
+          "kind": "text",
+          "x": 58,
+          "y": 112,
+          "value": "Zaprogramuj robota",
+          "font_size": 48,
+          "fill": "white",
+          "weight": "bold"
+        },
+        {
+          "kind": "text",
+          "x": 60,
+          "y": 151,
+          "value": "Jak kod zamienia się w działanie?",
+          "font_size": 24,
+          "fill": "muted"
+        },
+        {
+          "kind": "rect",
+          "x": 58,
+          "y": 170,
+          "width": 640,
+          "height": 385,
+          "fill": "panel",
+          "radius": 22
+        },
+        {
+          "kind": "rect",
+          "x": 76,
+          "y": 188,
+          "width": 604,
+          "height": 47,
+          "fill": "navy",
+          "radius": 10
+        },
+        {
+          "kind": "circle",
+          "cx": 96,
+          "cy": 211,
+          "r": 6,
+          "fill": "red"
+        },
+        {
+          "kind": "circle",
+          "cx": 116,
+          "cy": 211,
+          "r": 6,
+          "fill": "yellow"
+        },
+        {
+          "kind": "circle",
+          "cx": 136,
+          "cy": 211,
+          "r": 6,
+          "fill": "green"
+        },
+        {
+          "kind": "text",
+          "x": 162,
+          "y": 219,
+          "value": "robot.py",
+          "font_size": 22,
+          "fill": "ice"
+        },
+        {
+          "kind": "rect",
+          "x": 58,
+          "y": 574,
+          "width": 1162,
+          "height": 98,
+          "fill": "navy",
+          "radius": 18
+        },
+        {
+          "kind": "text",
+          "x": 80,
+          "y": 607,
+          "value": "ZAPAMIĘTAJ",
+          "font_size": 18,
+          "fill": "cyan"
+        },
+        {
+          "kind": "text",
+          "x": 80,
+          "y": 646,
+          "value": "Każda instrukcja mówi robotowi, co ma zrobić.",
+          "font_size": 27,
+          "fill": "white"
+        },
+        {
+          "kind": "text",
+          "x": 96,
+          "y": 282,
+          "value": "1",
+          "font_size": 22,
+          "fill": "muted"
+        },
+        {
+          "kind": "text",
+          "x": 146,
+          "y": 282,
+          "value": "# polecenia robota",
+          "font_size": 30,
+          "fill": "muted"
+        },
+        {
+          "kind": "text",
+          "x": 96,
+          "y": 336,
+          "value": "2",
+          "font_size": 22,
+          "fill": "muted"
+        },
+        {
+          "kind": "text",
+          "x": 146,
+          "y": 336,
+          "value": "move()",
+          "font_size": 30,
+          "fill": "ice"
+        },
+        {
+          "kind": "text",
+          "x": 96,
+          "y": 390,
+          "value": "3",
+          "font_size": 22,
+          "fill": "muted"
+        },
+        {
+          "kind": "text",
+          "x": 146,
+          "y": 390,
+          "value": "turn_right()",
+          "font_size": 30,
+          "fill": "ice"
+        },
+        {
+          "kind": "rect",
+          "x": 730,
+          "y": 170,
+          "width": 490,
+          "height": 385,
+          "fill": "panel",
+          "radius": 22
+        },
+        {
+          "kind": "text",
+          "x": 756,
+          "y": 205,
+          "value": "PLANSZA ROBOTA",
+          "font_size": 21,
+          "fill": "muted"
+        },
+        {
+          "kind": "rect",
+          "x": 756,
+          "y": 220,
+          "width": 86,
+          "height": 86,
+          "fill": "navy",
+          "radius": 8
+        },
+        {
+          "kind": "circle",
+          "cx": 799,
+          "cy": 263,
+          "r": 2,
+          "fill": "slate"
+        },
+        {
+          "kind": "rect",
+          "x": 846,
+          "y": 220,
+          "width": 86,
+          "height": 86,
+          "fill": "navy",
+          "radius": 8
+        },
+        {
+          "kind": "circle",
+          "cx": 889,
+          "cy": 263,
+          "r": 2,
+          "fill": "slate"
+        },
+        {
+          "kind": "rect",
+          "x": 936,
+          "y": 220,
+          "width": 86,
+          "height": 86,
+          "fill": "navy",
+          "radius": 8
+        },
+        {
+          "kind": "circle",
+          "cx": 979,
+          "cy": 263,
+          "r": 2,
+          "fill": "slate"
+        },
+        {
+          "kind": "rect",
+          "x": 1026,
+          "y": 220,
+          "width": 86,
+          "height": 86,
+          "fill": "navy",
+          "radius": 8
+        },
+        {
+          "kind": "circle",
+          "cx": 1069,
+          "cy": 263,
+          "r": 2,
+          "fill": "slate"
+        },
+        {
+          "kind": "rect",
+          "x": 1116,
+          "y": 220,
+          "width": 86,
+          "height": 86,
+          "fill": "navy",
+          "radius": 8
+        },
+        {
+          "kind": "circle",
+          "cx": 1159,
+          "cy": 263,
+          "r": 2,
+          "fill": "slate"
+        },
+        {
+          "kind": "rect",
+          "x": 756,
+          "y": 310,
+          "width": 86,
+          "height": 86,
+          "fill": "navy",
+          "radius": 8
+        },
+        {
+          "kind": "circle",
+          "cx": 799,
+          "cy": 353,
+          "r": 2,
+          "fill": "slate"
+        },
+        {
+          "kind": "rect",
+          "x": 846,
+          "y": 310,
+          "width": 86,
+          "height": 86,
+          "fill": "navy",
+          "radius": 8
+        },
+        {
+          "kind": "circle",
+          "cx": 889,
+          "cy": 353,
+          "r": 2,
+          "fill": "slate"
+        },
+        {
+          "kind": "rect",
+          "x": 936,
+          "y": 310,
+          "width": 86,
+          "height": 86,
+          "fill": "navy",
+          "radius": 8
+        },
+        {
+          "kind": "circle",
+          "cx": 979,
+          "cy": 353,
+          "r": 2,
+          "fill": "slate"
+        },
+        {
+          "kind": "rect",
+          "x": 1026,
+          "y": 310,
+          "width": 86,
+          "height": 86,
+          "fill": "navy",
+          "radius": 8
+        },
+        {
+          "kind": "circle",
+          "cx": 1069,
+          "cy": 353,
+          "r": 2,
+          "fill": "slate"
+        },
+        {
+          "kind": "rect",
+          "x": 1116,
+          "y": 310,
+          "width": 86,
+          "height": 86,
+          "fill": "navy",
+          "radius": 8
+        },
+        {
+          "kind": "circle",
+          "cx": 1159,
+          "cy": 353,
+          "r": 2,
+          "fill": "slate"
+        },
+        {
+          "kind": "rect",
+          "x": 756,
+          "y": 400,
+          "width": 86,
+          "height": 86,
+          "fill": "navy",
+          "radius": 8
+        },
+        {
+          "kind": "circle",
+          "cx": 799,
+          "cy": 443,
+          "r": 2,
+          "fill": "slate"
+        },
+        {
+          "kind": "rect",
+          "x": 846,
+          "y": 400,
+          "width": 86,
+          "height": 86,
+          "fill": "navy",
+          "radius": 8
+        },
+        {
+          "kind": "circle",
+          "cx": 889,
+          "cy": 443,
+          "r": 2,
+          "fill": "slate"
+        },
+        {
+          "kind": "rect",
+          "x": 936,
+          "y": 400,
+          "width": 86,
+          "height": 86,
+          "fill": "navy",
+          "radius": 8
+        },
+        {
+          "kind": "circle",
+          "cx": 979,
+          "cy": 443,
+          "r": 2,
+          "fill": "slate"
+        },
+        {
+          "kind": "rect",
+          "x": 1026,
+          "y": 400,
+          "width": 86,
+          "height": 86,
+          "fill": "navy",
+          "radius": 8
+        },
+        {
+          "kind": "circle",
+          "cx": 1069,
+          "cy": 443,
+          "r": 2,
+          "fill": "slate"
+        },
+        {
+          "kind": "rect",
+          "x": 1116,
+          "y": 400,
+          "width": 86,
+          "height": 86,
+          "fill": "navy",
+          "radius": 8
+        },
+        {
+          "kind": "circle",
+          "cx": 1159,
+          "cy": 443,
+          "r": 2,
+          "fill": "slate"
+        },
+        {
+          "kind": "circle",
+          "cx": 1071,
+          "cy": 355,
+          "r": 30,
+          "fill": "navy"
+        },
+        {
+          "kind": "line",
+          "x1": 1057,
+          "y1": 378,
+          "x2": 1057,
+          "y2": 330,
+          "stroke": "yellow",
+          "stroke_width": 4
+        },
+        {
+          "kind": "rect",
+          "x": 1061,
+          "y": 330,
+          "width": 35,
+          "height": 22,
+          "fill": "yellow",
+          "radius": 3
+        },
+        {
+          "kind": "line",
+          "x1": 1046,
+          "y1": 379,
+          "x2": 1075,
+          "y2": 379,
+          "stroke": "yellow",
+          "stroke_width": 4
+        },
+        {
+          "kind": "rect",
+          "x": 774,
+          "y": 331,
+          "width": 54,
+          "height": 49,
+          "fill": "cyan",
+          "radius": 12,
+          "visible_start_percent": 0,
+          "visible_end_percent": 100
+        },
+        {
+          "kind": "rect",
+          "x": 780,
+          "y": 341,
+          "width": 42,
+          "height": 27,
+          "fill": "ink",
+          "radius": 8,
+          "visible_start_percent": 0,
+          "visible_end_percent": 100
+        },
+        {
+          "kind": "circle",
+          "cx": 792,
+          "cy": 354,
+          "r": 4,
+          "fill": "ice",
+          "visible_start_percent": 0,
+          "visible_end_percent": 100
+        },
+        {
+          "kind": "circle",
+          "cx": 810,
+          "cy": 354,
+          "r": 4,
+          "fill": "ice",
+          "visible_start_percent": 0,
+          "visible_end_percent": 100
+        },
+        {
+          "kind": "rect",
+          "x": 789,
+          "y": 373,
+          "width": 24,
+          "height": 7,
+          "fill": "blue",
+          "radius": 3,
+          "visible_start_percent": 0,
+          "visible_end_percent": 100
+        },
+        {
+          "kind": "rect",
+          "x": 798,
+          "y": 321,
+          "width": 6,
+          "height": 12,
+          "fill": "cyan",
+          "radius": 3,
+          "visible_start_percent": 0,
+          "visible_end_percent": 100
+        },
+        {
+          "kind": "circle",
+          "cx": 801,
+          "cy": 320,
+          "r": 5,
+          "fill": "yellow",
+          "visible_start_percent": 0,
+          "visible_end_percent": 100
+        },
+        {
+          "kind": "rect",
+          "x": 828,
+          "y": 350,
+          "width": 9,
+          "height": 10,
+          "fill": "yellow",
+          "radius": 3,
+          "visible_start_percent": 0,
+          "visible_end_percent": 100
+        },
+        {
+          "kind": "text",
+          "x": 88,
+          "y": 518,
+          "value": "Funkcje udostępnia środowisko robota.",
+          "font_size": 20,
+          "fill": "muted"
+        }
+      ]
+    },
+    {
+      "duration": 14,
+      "background": "ink",
+      "voice": "pl-PL-MarekNeural",
+      "fallback_voice": "pl",
+      "voice_rate": "-5%",
+      "narration": "Funkcja move przesuwa robota o jedno pole do przodu. Wywołujemy ją trzy razy. Zobacz, jak każda podświetlona linia odpowiada jednemu ruchowi.",
+      "elements": [
+        {
+          "kind": "rect",
+          "x": 0,
+          "y": 0,
+          "width": 1280,
+          "height": 8,
+          "fill": "cyan",
+          "radius": 0
+        },
+        {
+          "kind": "text",
+          "x": 58,
+          "y": 54,
+          "value": "PYTHON  /  02",
+          "font_size": 21,
+          "fill": "cyan"
+        },
+        {
+          "kind": "text",
+          "x": 58,
+          "y": 112,
+          "value": "Instrukcje po kolei",
+          "font_size": 48,
+          "fill": "white",
+          "weight": "bold"
+        },
+        {
+          "kind": "text",
+          "x": 60,
+          "y": 151,
+          "value": "Jedno wywołanie = ruch o jedno pole.",
+          "font_size": 24,
+          "fill": "muted"
+        },
+        {
+          "kind": "rect",
+          "x": 58,
+          "y": 170,
+          "width": 640,
+          "height": 385,
+          "fill": "panel",
+          "radius": 22
+        },
+        {
+          "kind": "rect",
+          "x": 76,
+          "y": 188,
+          "width": 604,
+          "height": 47,
+          "fill": "navy",
+          "radius": 10
+        },
+        {
+          "kind": "circle",
+          "cx": 96,
+          "cy": 211,
+          "r": 6,
+          "fill": "red"
+        },
+        {
+          "kind": "circle",
+          "cx": 116,
+          "cy": 211,
+          "r": 6,
+          "fill": "yellow"
+        },
+        {
+          "kind": "circle",
+          "cx": 136,
+          "cy": 211,
+          "r": 6,
+          "fill": "green"
+        },
+        {
+          "kind": "text",
+          "x": 162,
+          "y": 219,
+          "value": "robot.py",
+          "font_size": 22,
+          "fill": "ice"
+        },
+        {
+          "kind": "rect",
+          "x": 58,
+          "y": 574,
+          "width": 1162,
+          "height": 98,
+          "fill": "navy",
+          "radius": 18
+        },
+        {
+          "kind": "text",
+          "x": 80,
+          "y": 607,
+          "value": "ZAPAMIĘTAJ",
+          "font_size": 18,
+          "fill": "cyan"
+        },
+        {
+          "kind": "text",
+          "x": 80,
+          "y": 646,
+          "value": "Python wykonuje te instrukcje od góry do dołu.",
+          "font_size": 27,
+          "fill": "white"
+        },
+        {
+          "kind": "rect",
+          "x": 80,
+          "y": 249,
+          "width": 596,
+          "height": 49,
+          "fill": "slate",
+          "radius": 7,
+          "visible_start_percent": 12,
+          "visible_end_percent": 36
+        },
+        {
+          "kind": "rect",
+          "x": 80,
+          "y": 249,
+          "width": 5,
+          "height": 49,
+          "fill": "cyan",
+          "radius": 2,
+          "visible_start_percent": 12,
+          "visible_end_percent": 36
+        },
+        {
+          "kind": "rect",
+          "x": 80,
+          "y": 303,
+          "width": 596,
+          "height": 49,
+          "fill": "slate",
+          "radius": 7,
+          "visible_start_percent": 40,
+          "visible_end_percent": 64
+        },
+        {
+          "kind": "rect",
+          "x": 80,
+          "y": 303,
+          "width": 5,
+          "height": 49,
+          "fill": "cyan",
+          "radius": 2,
+          "visible_start_percent": 40,
+          "visible_end_percent": 64
+        },
+        {
+          "kind": "rect",
+          "x": 80,
+          "y": 357,
+          "width": 596,
+          "height": 49,
+          "fill": "slate",
+          "radius": 7,
+          "visible_start_percent": 68,
+          "visible_end_percent": 92
+        },
+        {
+          "kind": "rect",
+          "x": 80,
+          "y": 357,
+          "width": 5,
+          "height": 49,
+          "fill": "cyan",
+          "radius": 2,
+          "visible_start_percent": 68,
+          "visible_end_percent": 92
+        },
+        {
+          "kind": "text",
+          "x": 96,
+          "y": 282,
+          "value": "1",
+          "font_size": 22,
+          "fill": "muted"
+        },
+        {
+          "kind": "text",
+          "x": 146,
+          "y": 282,
+          "value": "move()",
+          "font_size": 30,
+          "fill": "ice"
+        },
+        {
+          "kind": "text",
+          "x": 96,
+          "y": 336,
+          "value": "2",
+          "font_size": 22,
+          "fill": "muted"
+        },
+        {
+          "kind": "text",
+          "x": 146,
+          "y": 336,
+          "value": "move()",
+          "font_size": 30,
+          "fill": "ice"
+        },
+        {
+          "kind": "text",
+          "x": 96,
+          "y": 390,
+          "value": "3",
+          "font_size": 22,
+          "fill": "muted"
+        },
+        {
+          "kind": "text",
+          "x": 146,
+          "y": 390,
+          "value": "move()",
+          "font_size": 30,
+          "fill": "ice"
+        },
+        {
+          "kind": "rect",
+          "x": 730,
+          "y": 170,
+          "width": 490,
+          "height": 385,
+          "fill": "panel",
+          "radius": 22
+        },
+        {
+          "kind": "text",
+          "x": 756,
+          "y": 205,
+          "value": "PLANSZA ROBOTA",
+          "font_size": 21,
+          "fill": "muted"
+        },
+        {
+          "kind": "rect",
+          "x": 756,
+          "y": 220,
+          "width": 86,
+          "height": 86,
+          "fill": "navy",
+          "radius": 8
+        },
+        {
+          "kind": "circle",
+          "cx": 799,
+          "cy": 263,
+          "r": 2,
+          "fill": "slate"
+        },
+        {
+          "kind": "rect",
+          "x": 846,
+          "y": 220,
+          "width": 86,
+          "height": 86,
+          "fill": "navy",
+          "radius": 8
+        },
+        {
+          "kind": "circle",
+          "cx": 889,
+          "cy": 263,
+          "r": 2,
+          "fill": "slate"
+        },
+        {
+          "kind": "rect",
+          "x": 936,
+          "y": 220,
+          "width": 86,
+          "height": 86,
+          "fill": "navy",
+          "radius": 8
+        },
+        {
+          "kind": "circle",
+          "cx": 979,
+          "cy": 263,
+          "r": 2,
+          "fill": "slate"
+        },
+        {
+          "kind": "rect",
+          "x": 1026,
+          "y": 220,
+          "width": 86,
+          "height": 86,
+          "fill": "navy",
+          "radius": 8
+        },
+        {
+          "kind": "circle",
+          "cx": 1069,
+          "cy": 263,
+          "r": 2,
+          "fill": "slate"
+        },
+        {
+          "kind": "rect",
+          "x": 1116,
+          "y": 220,
+          "width": 86,
+          "height": 86,
+          "fill": "navy",
+          "radius": 8
+        },
+        {
+          "kind": "circle",
+          "cx": 1159,
+          "cy": 263,
+          "r": 2,
+          "fill": "slate"
+        },
+        {
+          "kind": "rect",
+          "x": 756,
+          "y": 310,
+          "width": 86,
+          "height": 86,
+          "fill": "navy",
+          "radius": 8
+        },
+        {
+          "kind": "circle",
+          "cx": 799,
+          "cy": 353,
+          "r": 2,
+          "fill": "slate"
+        },
+        {
+          "kind": "rect",
+          "x": 846,
+          "y": 310,
+          "width": 86,
+          "height": 86,
+          "fill": "navy",
+          "radius": 8
+        },
+        {
+          "kind": "circle",
+          "cx": 889,
+          "cy": 353,
+          "r": 2,
+          "fill": "slate"
+        },
+        {
+          "kind": "rect",
+          "x": 936,
+          "y": 310,
+          "width": 86,
+          "height": 86,
+          "fill": "navy",
+          "radius": 8
+        },
+        {
+          "kind": "circle",
+          "cx": 979,
+          "cy": 353,
+          "r": 2,
+          "fill": "slate"
+        },
+        {
+          "kind": "rect",
+          "x": 1026,
+          "y": 310,
+          "width": 86,
+          "height": 86,
+          "fill": "navy",
+          "radius": 8
+        },
+        {
+          "kind": "circle",
+          "cx": 1069,
+          "cy": 353,
+          "r": 2,
+          "fill": "slate"
+        },
+        {
+          "kind": "rect",
+          "x": 1116,
+          "y": 310,
+          "width": 86,
+          "height": 86,
+          "fill": "navy",
+          "radius": 8
+        },
+        {
+          "kind": "circle",
+          "cx": 1159,
+          "cy": 353,
+          "r": 2,
+          "fill": "slate"
+        },
+        {
+          "kind": "rect",
+          "x": 756,
+          "y": 400,
+          "width": 86,
+          "height": 86,
+          "fill": "navy",
+          "radius": 8
+        },
+        {
+          "kind": "circle",
+          "cx": 799,
+          "cy": 443,
+          "r": 2,
+          "fill": "slate"
+        },
+        {
+          "kind": "rect",
+          "x": 846,
+          "y": 400,
+          "width": 86,
+          "height": 86,
+          "fill": "navy",
+          "radius": 8
+        },
+        {
+          "kind": "circle",
+          "cx": 889,
+          "cy": 443,
+          "r": 2,
+          "fill": "slate"
+        },
+        {
+          "kind": "rect",
+          "x": 936,
+          "y": 400,
+          "width": 86,
+          "height": 86,
+          "fill": "navy",
+          "radius": 8
+        },
+        {
+          "kind": "circle",
+          "cx": 979,
+          "cy": 443,
+          "r": 2,
+          "fill": "slate"
+        },
+        {
+          "kind": "rect",
+          "x": 1026,
+          "y": 400,
+          "width": 86,
+          "height": 86,
+          "fill": "navy",
+          "radius": 8
+        },
+        {
+          "kind": "circle",
+          "cx": 1069,
+          "cy": 443,
+          "r": 2,
+          "fill": "slate"
+        },
+        {
+          "kind": "rect",
+          "x": 1116,
+          "y": 400,
+          "width": 86,
+          "height": 86,
+          "fill": "navy",
+          "radius": 8
+        },
+        {
+          "kind": "circle",
+          "cx": 1159,
+          "cy": 443,
+          "r": 2,
+          "fill": "slate"
+        },
+        {
+          "kind": "circle",
+          "cx": 1071,
+          "cy": 355,
+          "r": 30,
+          "fill": "navy"
+        },
+        {
+          "kind": "line",
+          "x1": 1057,
+          "y1": 378,
+          "x2": 1057,
+          "y2": 330,
+          "stroke": "yellow",
+          "stroke_width": 4
+        },
+        {
+          "kind": "rect",
+          "x": 1061,
+          "y": 330,
+          "width": 35,
+          "height": 22,
+          "fill": "yellow",
+          "radius": 3
+        },
+        {
+          "kind": "line",
+          "x1": 1046,
+          "y1": 379,
+          "x2": 1075,
+          "y2": 379,
+          "stroke": "yellow",
+          "stroke_width": 4
+        },
+        {
+          "kind": "rect",
+          "x": 774,
+          "y": 331,
+          "width": 54,
+          "height": 49,
+          "fill": "cyan",
+          "radius": 12,
+          "visible_start_percent": 0,
+          "visible_end_percent": 11
+        },
+        {
+          "kind": "rect",
+          "x": 780,
+          "y": 341,
+          "width": 42,
+          "height": 27,
+          "fill": "ink",
+          "radius": 8,
+          "visible_start_percent": 0,
+          "visible_end_percent": 11
+        },
+        {
+          "kind": "circle",
+          "cx": 792,
+          "cy": 354,
+          "r": 4,
+          "fill": "ice",
+          "visible_start_percent": 0,
+          "visible_end_percent": 11
+        },
+        {
+          "kind": "circle",
+          "cx": 810,
+          "cy": 354,
+          "r": 4,
+          "fill": "ice",
+          "visible_start_percent": 0,
+          "visible_end_percent": 11
+        },
+        {
+          "kind": "rect",
+          "x": 789,
+          "y": 373,
+          "width": 24,
+          "height": 7,
+          "fill": "blue",
+          "radius": 3,
+          "visible_start_percent": 0,
+          "visible_end_percent": 11
+        },
+        {
+          "kind": "rect",
+          "x": 798,
+          "y": 321,
+          "width": 6,
+          "height": 12,
+          "fill": "cyan",
+          "radius": 3,
+          "visible_start_percent": 0,
+          "visible_end_percent": 11
+        },
+        {
+          "kind": "circle",
+          "cx": 801,
+          "cy": 320,
+          "r": 5,
+          "fill": "yellow",
+          "visible_start_percent": 0,
+          "visible_end_percent": 11
+        },
+        {
+          "kind": "rect",
+          "x": 828,
+          "y": 350,
+          "width": 9,
+          "height": 10,
+          "fill": "yellow",
+          "radius": 3,
+          "visible_start_percent": 0,
+          "visible_end_percent": 11
+        },
+        {
+          "kind": "rect",
+          "x": 864,
+          "y": 331,
+          "width": 54,
+          "height": 49,
+          "fill": "cyan",
+          "radius": 12,
+          "visible_start_percent": 12,
+          "visible_end_percent": 36,
+          "from": {
+            "x": 774,
+            "y": 331
+          },
+          "start_percent": 12,
+          "end_percent": 36,
+          "ease": "smooth"
+        },
+        {
+          "kind": "rect",
+          "x": 870,
+          "y": 341,
+          "width": 42,
+          "height": 27,
+          "fill": "ink",
+          "radius": 8,
+          "visible_start_percent": 12,
+          "visible_end_percent": 36,
+          "from": {
+            "x": 780,
+            "y": 341
+          },
+          "start_percent": 12,
+          "end_percent": 36,
+          "ease": "smooth"
+        },
+        {
+          "kind": "circle",
+          "cx": 882,
+          "cy": 354,
+          "r": 4,
+          "fill": "ice",
+          "visible_start_percent": 12,
+          "visible_end_percent": 36,
+          "from": {
+            "cx": 792,
+            "cy": 354
+          },
+          "start_percent": 12,
+          "end_percent": 36,
+          "ease": "smooth"
+        },
+        {
+          "kind": "circle",
+          "cx": 900,
+          "cy": 354,
+          "r": 4,
+          "fill": "ice",
+          "visible_start_percent": 12,
+          "visible_end_percent": 36,
+          "from": {
+            "cx": 810,
+            "cy": 354
+          },
+          "start_percent": 12,
+          "end_percent": 36,
+          "ease": "smooth"
+        },
+        {
+          "kind": "rect",
+          "x": 879,
+          "y": 373,
+          "width": 24,
+          "height": 7,
+          "fill": "blue",
+          "radius": 3,
+          "visible_start_percent": 12,
+          "visible_end_percent": 36,
+          "from": {
+            "x": 789,
+            "y": 373
+          },
+          "start_percent": 12,
+          "end_percent": 36,
+          "ease": "smooth"
+        },
+        {
+          "kind": "rect",
+          "x": 888,
+          "y": 321,
+          "width": 6,
+          "height": 12,
+          "fill": "cyan",
+          "radius": 3,
+          "visible_start_percent": 12,
+          "visible_end_percent": 36,
+          "from": {
+            "x": 798,
+            "y": 321
+          },
+          "start_percent": 12,
+          "end_percent": 36,
+          "ease": "smooth"
+        },
+        {
+          "kind": "circle",
+          "cx": 891,
+          "cy": 320,
+          "r": 5,
+          "fill": "yellow",
+          "visible_start_percent": 12,
+          "visible_end_percent": 36,
+          "from": {
+            "cx": 801,
+            "cy": 320
+          },
+          "start_percent": 12,
+          "end_percent": 36,
+          "ease": "smooth"
+        },
+        {
+          "kind": "rect",
+          "x": 918,
+          "y": 350,
+          "width": 9,
+          "height": 10,
+          "fill": "yellow",
+          "radius": 3,
+          "visible_start_percent": 12,
+          "visible_end_percent": 36,
+          "from": {
+            "x": 828,
+            "y": 350
+          },
+          "start_percent": 12,
+          "end_percent": 36,
+          "ease": "smooth"
+        },
+        {
+          "kind": "rect",
+          "x": 864,
+          "y": 331,
+          "width": 54,
+          "height": 49,
+          "fill": "cyan",
+          "radius": 12,
+          "visible_start_percent": 37,
+          "visible_end_percent": 39
+        },
+        {
+          "kind": "rect",
+          "x": 870,
+          "y": 341,
+          "width": 42,
+          "height": 27,
+          "fill": "ink",
+          "radius": 8,
+          "visible_start_percent": 37,
+          "visible_end_percent": 39
+        },
+        {
+          "kind": "circle",
+          "cx": 882,
+          "cy": 354,
+          "r": 4,
+          "fill": "ice",
+          "visible_start_percent": 37,
+          "visible_end_percent": 39
+        },
+        {
+          "kind": "circle",
+          "cx": 900,
+          "cy": 354,
+          "r": 4,
+          "fill": "ice",
+          "visible_start_percent": 37,
+          "visible_end_percent": 39
+        },
+        {
+          "kind": "rect",
+          "x": 879,
+          "y": 373,
+          "width": 24,
+          "height": 7,
+          "fill": "blue",
+          "radius": 3,
+          "visible_start_percent": 37,
+          "visible_end_percent": 39
+        },
+        {
+          "kind": "rect",
+          "x": 888,
+          "y": 321,
+          "width": 6,
+          "height": 12,
+          "fill": "cyan",
+          "radius": 3,
+          "visible_start_percent": 37,
+          "visible_end_percent": 39
+        },
+        {
+          "kind": "circle",
+          "cx": 891,
+          "cy": 320,
+          "r": 5,
+          "fill": "yellow",
+          "visible_start_percent": 37,
+          "visible_end_percent": 39
+        },
+        {
+          "kind": "rect",
+          "x": 918,
+          "y": 350,
+          "width": 9,
+          "height": 10,
+          "fill": "yellow",
+          "radius": 3,
+          "visible_start_percent": 37,
+          "visible_end_percent": 39
+        },
+        {
+          "kind": "rect",
+          "x": 954,
+          "y": 331,
+          "width": 54,
+          "height": 49,
+          "fill": "cyan",
+          "radius": 12,
+          "visible_start_percent": 40,
+          "visible_end_percent": 64,
+          "from": {
+            "x": 864,
+            "y": 331
+          },
+          "start_percent": 40,
+          "end_percent": 64,
+          "ease": "smooth"
+        },
+        {
+          "kind": "rect",
+          "x": 960,
+          "y": 341,
+          "width": 42,
+          "height": 27,
+          "fill": "ink",
+          "radius": 8,
+          "visible_start_percent": 40,
+          "visible_end_percent": 64,
+          "from": {
+            "x": 870,
+            "y": 341
+          },
+          "start_percent": 40,
+          "end_percent": 64,
+          "ease": "smooth"
+        },
+        {
+          "kind": "circle",
+          "cx": 972,
+          "cy": 354,
+          "r": 4,
+          "fill": "ice",
+          "visible_start_percent": 40,
+          "visible_end_percent": 64,
+          "from": {
+            "cx": 882,
+            "cy": 354
+          },
+          "start_percent": 40,
+          "end_percent": 64,
+          "ease": "smooth"
+        },
+        {
+          "kind": "circle",
+          "cx": 990,
+          "cy": 354,
+          "r": 4,
+          "fill": "ice",
+          "visible_start_percent": 40,
+          "visible_end_percent": 64,
+          "from": {
+            "cx": 900,
+            "cy": 354
+          },
+          "start_percent": 40,
+          "end_percent": 64,
+          "ease": "smooth"
+        },
+        {
+          "kind": "rect",
+          "x": 969,
+          "y": 373,
+          "width": 24,
+          "height": 7,
+          "fill": "blue",
+          "radius": 3,
+          "visible_start_percent": 40,
+          "visible_end_percent": 64,
+          "from": {
+            "x": 879,
+            "y": 373
+          },
+          "start_percent": 40,
+          "end_percent": 64,
+          "ease": "smooth"
+        },
+        {
+          "kind": "rect",
+          "x": 978,
+          "y": 321,
+          "width": 6,
+          "height": 12,
+          "fill": "cyan",
+          "radius": 3,
+          "visible_start_percent": 40,
+          "visible_end_percent": 64,
+          "from": {
+            "x": 888,
+            "y": 321
+          },
+          "start_percent": 40,
+          "end_percent": 64,
+          "ease": "smooth"
+        },
+        {
+          "kind": "circle",
+          "cx": 981,
+          "cy": 320,
+          "r": 5,
+          "fill": "yellow",
+          "visible_start_percent": 40,
+          "visible_end_percent": 64,
+          "from": {
+            "cx": 891,
+            "cy": 320
+          },
+          "start_percent": 40,
+          "end_percent": 64,
+          "ease": "smooth"
+        },
+        {
+          "kind": "rect",
+          "x": 1008,
+          "y": 350,
+          "width": 9,
+          "height": 10,
+          "fill": "yellow",
+          "radius": 3,
+          "visible_start_percent": 40,
+          "visible_end_percent": 64,
+          "from": {
+            "x": 918,
+            "y": 350
+          },
+          "start_percent": 40,
+          "end_percent": 64,
+          "ease": "smooth"
+        },
+        {
+          "kind": "rect",
+          "x": 954,
+          "y": 331,
+          "width": 54,
+          "height": 49,
+          "fill": "cyan",
+          "radius": 12,
+          "visible_start_percent": 65,
+          "visible_end_percent": 67
+        },
+        {
+          "kind": "rect",
+          "x": 960,
+          "y": 341,
+          "width": 42,
+          "height": 27,
+          "fill": "ink",
+          "radius": 8,
+          "visible_start_percent": 65,
+          "visible_end_percent": 67
+        },
+        {
+          "kind": "circle",
+          "cx": 972,
+          "cy": 354,
+          "r": 4,
+          "fill": "ice",
+          "visible_start_percent": 65,
+          "visible_end_percent": 67
+        },
+        {
+          "kind": "circle",
+          "cx": 990,
+          "cy": 354,
+          "r": 4,
+          "fill": "ice",
+          "visible_start_percent": 65,
+          "visible_end_percent": 67
+        },
+        {
+          "kind": "rect",
+          "x": 969,
+          "y": 373,
+          "width": 24,
+          "height": 7,
+          "fill": "blue",
+          "radius": 3,
+          "visible_start_percent": 65,
+          "visible_end_percent": 67
+        },
+        {
+          "kind": "rect",
+          "x": 978,
+          "y": 321,
+          "width": 6,
+          "height": 12,
+          "fill": "cyan",
+          "radius": 3,
+          "visible_start_percent": 65,
+          "visible_end_percent": 67
+        },
+        {
+          "kind": "circle",
+          "cx": 981,
+          "cy": 320,
+          "r": 5,
+          "fill": "yellow",
+          "visible_start_percent": 65,
+          "visible_end_percent": 67
+        },
+        {
+          "kind": "rect",
+          "x": 1008,
+          "y": 350,
+          "width": 9,
+          "height": 10,
+          "fill": "yellow",
+          "radius": 3,
+          "visible_start_percent": 65,
+          "visible_end_percent": 67
+        },
+        {
+          "kind": "rect",
+          "x": 1044,
+          "y": 331,
+          "width": 54,
+          "height": 49,
+          "fill": "cyan",
+          "radius": 12,
+          "visible_start_percent": 68,
+          "visible_end_percent": 92,
+          "from": {
+            "x": 954,
+            "y": 331
+          },
+          "start_percent": 68,
+          "end_percent": 92,
+          "ease": "smooth"
+        },
+        {
+          "kind": "rect",
+          "x": 1050,
+          "y": 341,
+          "width": 42,
+          "height": 27,
+          "fill": "ink",
+          "radius": 8,
+          "visible_start_percent": 68,
+          "visible_end_percent": 92,
+          "from": {
+            "x": 960,
+            "y": 341
+          },
+          "start_percent": 68,
+          "end_percent": 92,
+          "ease": "smooth"
+        },
+        {
+          "kind": "circle",
+          "cx": 1062,
+          "cy": 354,
+          "r": 4,
+          "fill": "ice",
+          "visible_start_percent": 68,
+          "visible_end_percent": 92,
+          "from": {
+            "cx": 972,
+            "cy": 354
+          },
+          "start_percent": 68,
+          "end_percent": 92,
+          "ease": "smooth"
+        },
+        {
+          "kind": "circle",
+          "cx": 1080,
+          "cy": 354,
+          "r": 4,
+          "fill": "ice",
+          "visible_start_percent": 68,
+          "visible_end_percent": 92,
+          "from": {
+            "cx": 990,
+            "cy": 354
+          },
+          "start_percent": 68,
+          "end_percent": 92,
+          "ease": "smooth"
+        },
+        {
+          "kind": "rect",
+          "x": 1059,
+          "y": 373,
+          "width": 24,
+          "height": 7,
+          "fill": "blue",
+          "radius": 3,
+          "visible_start_percent": 68,
+          "visible_end_percent": 92,
+          "from": {
+            "x": 969,
+            "y": 373
+          },
+          "start_percent": 68,
+          "end_percent": 92,
+          "ease": "smooth"
+        },
+        {
+          "kind": "rect",
+          "x": 1068,
+          "y": 321,
+          "width": 6,
+          "height": 12,
+          "fill": "cyan",
+          "radius": 3,
+          "visible_start_percent": 68,
+          "visible_end_percent": 92,
+          "from": {
+            "x": 978,
+            "y": 321
+          },
+          "start_percent": 68,
+          "end_percent": 92,
+          "ease": "smooth"
+        },
+        {
+          "kind": "circle",
+          "cx": 1071,
+          "cy": 320,
+          "r": 5,
+          "fill": "yellow",
+          "visible_start_percent": 68,
+          "visible_end_percent": 92,
+          "from": {
+            "cx": 981,
+            "cy": 320
+          },
+          "start_percent": 68,
+          "end_percent": 92,
+          "ease": "smooth"
+        },
+        {
+          "kind": "rect",
+          "x": 1098,
+          "y": 350,
+          "width": 9,
+          "height": 10,
+          "fill": "yellow",
+          "radius": 3,
+          "visible_start_percent": 68,
+          "visible_end_percent": 92,
+          "from": {
+            "x": 1008,
+            "y": 350
+          },
+          "start_percent": 68,
+          "end_percent": 92,
+          "ease": "smooth"
+        },
+        {
+          "kind": "rect",
+          "x": 1044,
+          "y": 331,
+          "width": 54,
+          "height": 49,
+          "fill": "cyan",
+          "radius": 12,
+          "visible_start_percent": 93,
+          "visible_end_percent": 100
+        },
+        {
+          "kind": "rect",
+          "x": 1050,
+          "y": 341,
+          "width": 42,
+          "height": 27,
+          "fill": "ink",
+          "radius": 8,
+          "visible_start_percent": 93,
+          "visible_end_percent": 100
+        },
+        {
+          "kind": "circle",
+          "cx": 1062,
+          "cy": 354,
+          "r": 4,
+          "fill": "ice",
+          "visible_start_percent": 93,
+          "visible_end_percent": 100
+        },
+        {
+          "kind": "circle",
+          "cx": 1080,
+          "cy": 354,
+          "r": 4,
+          "fill": "ice",
+          "visible_start_percent": 93,
+          "visible_end_percent": 100
+        },
+        {
+          "kind": "rect",
+          "x": 1059,
+          "y": 373,
+          "width": 24,
+          "height": 7,
+          "fill": "blue",
+          "radius": 3,
+          "visible_start_percent": 93,
+          "visible_end_percent": 100
+        },
+        {
+          "kind": "rect",
+          "x": 1068,
+          "y": 321,
+          "width": 6,
+          "height": 12,
+          "fill": "cyan",
+          "radius": 3,
+          "visible_start_percent": 93,
+          "visible_end_percent": 100
+        },
+        {
+          "kind": "circle",
+          "cx": 1071,
+          "cy": 320,
+          "r": 5,
+          "fill": "yellow",
+          "visible_start_percent": 93,
+          "visible_end_percent": 100
+        },
+        {
+          "kind": "rect",
+          "x": 1098,
+          "y": 350,
+          "width": 9,
+          "height": 10,
+          "fill": "yellow",
+          "radius": 3,
+          "visible_start_percent": 93,
+          "visible_end_percent": 100
+        },
+        {
+          "kind": "text",
+          "x": 98,
+          "y": 478,
+          "value": "3 instrukcje → 3 ruchy",
+          "font_size": 26,
+          "fill": "green",
+          "visible_start_percent": 93,
+          "visible_end_percent": 100
+        }
+      ]
+    },
+    {
+      "duration": 15,
+      "background": "ink",
+      "voice": "pl-PL-MarekNeural",
+      "fallback_voice": "pl",
+      "voice_rate": "-5%",
+      "narration": "Zamiast pisać trzy identyczne instrukcje, użyjmy pętli for. Range trzy oznacza trzy powtórzenia. Za każdym razem robot wykonuje polecenie move. Wynik jest ten sam.",
+      "elements": [
+        {
+          "kind": "rect",
+          "x": 0,
+          "y": 0,
+          "width": 1280,
+          "height": 8,
+          "fill": "cyan",
+          "radius": 0
+        },
+        {
+          "kind": "text",
+          "x": 58,
+          "y": 54,
+          "value": "PYTHON  /  03",
+          "font_size": 21,
+          "fill": "cyan"
+        },
+        {
+          "kind": "text",
+          "x": 58,
+          "y": 112,
+          "value": "Pętla for",
+          "font_size": 48,
+          "fill": "white",
+          "weight": "bold"
+        },
+        {
+          "kind": "text",
+          "x": 60,
+          "y": 151,
+          "value": "Ten sam ruch, krótszy program.",
+          "font_size": 24,
+          "fill": "muted"
+        },
+        {
+          "kind": "rect",
+          "x": 58,
+          "y": 170,
+          "width": 640,
+          "height": 385,
+          "fill": "panel",
+          "radius": 22
+        },
+        {
+          "kind": "rect",
+          "x": 76,
+          "y": 188,
+          "width": 604,
+          "height": 47,
+          "fill": "navy",
+          "radius": 10
+        },
+        {
+          "kind": "circle",
+          "cx": 96,
+          "cy": 211,
+          "r": 6,
+          "fill": "red"
+        },
+        {
+          "kind": "circle",
+          "cx": 116,
+          "cy": 211,
+          "r": 6,
+          "fill": "yellow"
+        },
+        {
+          "kind": "circle",
+          "cx": 136,
+          "cy": 211,
+          "r": 6,
+          "fill": "green"
+        },
+        {
+          "kind": "text",
+          "x": 162,
+          "y": 219,
+          "value": "robot.py",
+          "font_size": 22,
+          "fill": "ice"
+        },
+        {
+          "kind": "rect",
+          "x": 58,
+          "y": 574,
+          "width": 1162,
+          "height": 98,
+          "fill": "navy",
+          "radius": 18
+        },
+        {
+          "kind": "text",
+          "x": 80,
+          "y": 607,
+          "value": "ZAPAMIĘTAJ",
+          "font_size": 18,
+          "fill": "cyan"
+        },
+        {
+          "kind": "text",
+          "x": 80,
+          "y": 646,
+          "value": "range(3) daje wartości 0, 1 i 2: trzy powtórzenia.",
+          "font_size": 27,
+          "fill": "white"
+        },
+        {
+          "kind": "rect",
+          "x": 80,
+          "y": 249,
+          "width": 596,
+          "height": 49,
+          "fill": "slate",
+          "radius": 7,
+          "visible_start_percent": 0,
+          "visible_end_percent": 11
+        },
+        {
+          "kind": "rect",
+          "x": 80,
+          "y": 249,
+          "width": 5,
+          "height": 49,
+          "fill": "cyan",
+          "radius": 2,
+          "visible_start_percent": 0,
+          "visible_end_percent": 11
+        },
+        {
+          "kind": "rect",
+          "x": 80,
+          "y": 303,
+          "width": 596,
+          "height": 49,
+          "fill": "slate",
+          "radius": 7,
+          "visible_start_percent": 12,
+          "visible_end_percent": 36
+        },
+        {
+          "kind": "rect",
+          "x": 80,
+          "y": 303,
+          "width": 5,
+          "height": 49,
+          "fill": "cyan",
+          "radius": 2,
+          "visible_start_percent": 12,
+          "visible_end_percent": 36
+        },
+        {
+          "kind": "rect",
+          "x": 80,
+          "y": 249,
+          "width": 596,
+          "height": 49,
+          "fill": "slate",
+          "radius": 7,
+          "visible_start_percent": 37,
+          "visible_end_percent": 39
+        },
+        {
+          "kind": "rect",
+          "x": 80,
+          "y": 249,
+          "width": 5,
+          "height": 49,
+          "fill": "cyan",
+          "radius": 2,
+          "visible_start_percent": 37,
+          "visible_end_percent": 39
+        },
+        {
+          "kind": "rect",
+          "x": 80,
+          "y": 303,
+          "width": 596,
+          "height": 49,
+          "fill": "slate",
+          "radius": 7,
+          "visible_start_percent": 40,
+          "visible_end_percent": 64
+        },
+        {
+          "kind": "rect",
+          "x": 80,
+          "y": 303,
+          "width": 5,
+          "height": 49,
+          "fill": "cyan",
+          "radius": 2,
+          "visible_start_percent": 40,
+          "visible_end_percent": 64
+        },
+        {
+          "kind": "rect",
+          "x": 80,
+          "y": 249,
+          "width": 596,
+          "height": 49,
+          "fill": "slate",
+          "radius": 7,
+          "visible_start_percent": 65,
+          "visible_end_percent": 67
+        },
+        {
+          "kind": "rect",
+          "x": 80,
+          "y": 249,
+          "width": 5,
+          "height": 49,
+          "fill": "cyan",
+          "radius": 2,
+          "visible_start_percent": 65,
+          "visible_end_percent": 67
+        },
+        {
+          "kind": "rect",
+          "x": 80,
+          "y": 303,
+          "width": 596,
+          "height": 49,
+          "fill": "slate",
+          "radius": 7,
+          "visible_start_percent": 68,
+          "visible_end_percent": 92
+        },
+        {
+          "kind": "rect",
+          "x": 80,
+          "y": 303,
+          "width": 5,
+          "height": 49,
+          "fill": "cyan",
+          "radius": 2,
+          "visible_start_percent": 68,
+          "visible_end_percent": 92
+        },
+        {
+          "kind": "text",
+          "x": 96,
+          "y": 282,
+          "value": "1",
+          "font_size": 22,
+          "fill": "muted"
+        },
+        {
+          "kind": "text",
+          "x": 146,
+          "y": 282,
+          "value": "for i in range(3):",
+          "font_size": 30,
+          "fill": "purple"
+        },
+        {
+          "kind": "text",
+          "x": 96,
+          "y": 336,
+          "value": "2",
+          "font_size": 22,
+          "fill": "muted"
+        },
+        {
+          "kind": "text",
+          "x": 184,
+          "y": 336,
+          "value": "move()",
+          "font_size": 30,
+          "fill": "ice"
+        },
+        {
+          "kind": "rect",
+          "x": 730,
+          "y": 170,
+          "width": 490,
+          "height": 385,
+          "fill": "panel",
+          "radius": 22
+        },
+        {
+          "kind": "text",
+          "x": 756,
+          "y": 205,
+          "value": "PLANSZA ROBOTA",
+          "font_size": 21,
+          "fill": "muted"
+        },
+        {
+          "kind": "rect",
+          "x": 756,
+          "y": 220,
+          "width": 86,
+          "height": 86,
+          "fill": "navy",
+          "radius": 8
+        },
+        {
+          "kind": "circle",
+          "cx": 799,
+          "cy": 263,
+          "r": 2,
+          "fill": "slate"
+        },
+        {
+          "kind": "rect",
+          "x": 846,
+          "y": 220,
+          "width": 86,
+          "height": 86,
+          "fill": "navy",
+          "radius": 8
+        },
+        {
+          "kind": "circle",
+          "cx": 889,
+          "cy": 263,
+          "r": 2,
+          "fill": "slate"
+        },
+        {
+          "kind": "rect",
+          "x": 936,
+          "y": 220,
+          "width": 86,
+          "height": 86,
+          "fill": "navy",
+          "radius": 8
+        },
+        {
+          "kind": "circle",
+          "cx": 979,
+          "cy": 263,
+          "r": 2,
+          "fill": "slate"
+        },
+        {
+          "kind": "rect",
+          "x": 1026,
+          "y": 220,
+          "width": 86,
+          "height": 86,
+          "fill": "navy",
+          "radius": 8
+        },
+        {
+          "kind": "circle",
+          "cx": 1069,
+          "cy": 263,
+          "r": 2,
+          "fill": "slate"
+        },
+        {
+          "kind": "rect",
+          "x": 1116,
+          "y": 220,
+          "width": 86,
+          "height": 86,
+          "fill": "navy",
+          "radius": 8
+        },
+        {
+          "kind": "circle",
+          "cx": 1159,
+          "cy": 263,
+          "r": 2,
+          "fill": "slate"
+        },
+        {
+          "kind": "rect",
+          "x": 756,
+          "y": 310,
+          "width": 86,
+          "height": 86,
+          "fill": "navy",
+          "radius": 8
+        },
+        {
+          "kind": "circle",
+          "cx": 799,
+          "cy": 353,
+          "r": 2,
+          "fill": "slate"
+        },
+        {
+          "kind": "rect",
+          "x": 846,
+          "y": 310,
+          "width": 86,
+          "height": 86,
+          "fill": "navy",
+          "radius": 8
+        },
+        {
+          "kind": "circle",
+          "cx": 889,
+          "cy": 353,
+          "r": 2,
+          "fill": "slate"
+        },
+        {
+          "kind": "rect",
+          "x": 936,
+          "y": 310,
+          "width": 86,
+          "height": 86,
+          "fill": "navy",
+          "radius": 8
+        },
+        {
+          "kind": "circle",
+          "cx": 979,
+          "cy": 353,
+          "r": 2,
+          "fill": "slate"
+        },
+        {
+          "kind": "rect",
+          "x": 1026,
+          "y": 310,
+          "width": 86,
+          "height": 86,
+          "fill": "navy",
+          "radius": 8
+        },
+        {
+          "kind": "circle",
+          "cx": 1069,
+          "cy": 353,
+          "r": 2,
+          "fill": "slate"
+        },
+        {
+          "kind": "rect",
+          "x": 1116,
+          "y": 310,
+          "width": 86,
+          "height": 86,
+          "fill": "navy",
+          "radius": 8
+        },
+        {
+          "kind": "circle",
+          "cx": 1159,
+          "cy": 353,
+          "r": 2,
+          "fill": "slate"
+        },
+        {
+          "kind": "rect",
+          "x": 756,
+          "y": 400,
+          "width": 86,
+          "height": 86,
+          "fill": "navy",
+          "radius": 8
+        },
+        {
+          "kind": "circle",
+          "cx": 799,
+          "cy": 443,
+          "r": 2,
+          "fill": "slate"
+        },
+        {
+          "kind": "rect",
+          "x": 846,
+          "y": 400,
+          "width": 86,
+          "height": 86,
+          "fill": "navy",
+          "radius": 8
+        },
+        {
+          "kind": "circle",
+          "cx": 889,
+          "cy": 443,
+          "r": 2,
+          "fill": "slate"
+        },
+        {
+          "kind": "rect",
+          "x": 936,
+          "y": 400,
+          "width": 86,
+          "height": 86,
+          "fill": "navy",
+          "radius": 8
+        },
+        {
+          "kind": "circle",
+          "cx": 979,
+          "cy": 443,
+          "r": 2,
+          "fill": "slate"
+        },
+        {
+          "kind": "rect",
+          "x": 1026,
+          "y": 400,
+          "width": 86,
+          "height": 86,
+          "fill": "navy",
+          "radius": 8
+        },
+        {
+          "kind": "circle",
+          "cx": 1069,
+          "cy": 443,
+          "r": 2,
+          "fill": "slate"
+        },
+        {
+          "kind": "rect",
+          "x": 1116,
+          "y": 400,
+          "width": 86,
+          "height": 86,
+          "fill": "navy",
+          "radius": 8
+        },
+        {
+          "kind": "circle",
+          "cx": 1159,
+          "cy": 443,
+          "r": 2,
+          "fill": "slate"
+        },
+        {
+          "kind": "circle",
+          "cx": 1071,
+          "cy": 355,
+          "r": 30,
+          "fill": "navy"
+        },
+        {
+          "kind": "line",
+          "x1": 1057,
+          "y1": 378,
+          "x2": 1057,
+          "y2": 330,
+          "stroke": "yellow",
+          "stroke_width": 4
+        },
+        {
+          "kind": "rect",
+          "x": 1061,
+          "y": 330,
+          "width": 35,
+          "height": 22,
+          "fill": "yellow",
+          "radius": 3
+        },
+        {
+          "kind": "line",
+          "x1": 1046,
+          "y1": 379,
+          "x2": 1075,
+          "y2": 379,
+          "stroke": "yellow",
+          "stroke_width": 4
+        },
+        {
+          "kind": "rect",
+          "x": 774,
+          "y": 331,
+          "width": 54,
+          "height": 49,
+          "fill": "cyan",
+          "radius": 12,
+          "visible_start_percent": 0,
+          "visible_end_percent": 11
+        },
+        {
+          "kind": "rect",
+          "x": 780,
+          "y": 341,
+          "width": 42,
+          "height": 27,
+          "fill": "ink",
+          "radius": 8,
+          "visible_start_percent": 0,
+          "visible_end_percent": 11
+        },
+        {
+          "kind": "circle",
+          "cx": 792,
+          "cy": 354,
+          "r": 4,
+          "fill": "ice",
+          "visible_start_percent": 0,
+          "visible_end_percent": 11
+        },
+        {
+          "kind": "circle",
+          "cx": 810,
+          "cy": 354,
+          "r": 4,
+          "fill": "ice",
+          "visible_start_percent": 0,
+          "visible_end_percent": 11
+        },
+        {
+          "kind": "rect",
+          "x": 789,
+          "y": 373,
+          "width": 24,
+          "height": 7,
+          "fill": "blue",
+          "radius": 3,
+          "visible_start_percent": 0,
+          "visible_end_percent": 11
+        },
+        {
+          "kind": "rect",
+          "x": 798,
+          "y": 321,
+          "width": 6,
+          "height": 12,
+          "fill": "cyan",
+          "radius": 3,
+          "visible_start_percent": 0,
+          "visible_end_percent": 11
+        },
+        {
+          "kind": "circle",
+          "cx": 801,
+          "cy": 320,
+          "r": 5,
+          "fill": "yellow",
+          "visible_start_percent": 0,
+          "visible_end_percent": 11
+        },
+        {
+          "kind": "rect",
+          "x": 828,
+          "y": 350,
+          "width": 9,
+          "height": 10,
+          "fill": "yellow",
+          "radius": 3,
+          "visible_start_percent": 0,
+          "visible_end_percent": 11
+        },
+        {
+          "kind": "rect",
+          "x": 864,
+          "y": 331,
+          "width": 54,
+          "height": 49,
+          "fill": "cyan",
+          "radius": 12,
+          "visible_start_percent": 12,
+          "visible_end_percent": 36,
+          "from": {
+            "x": 774,
+            "y": 331
+          },
+          "start_percent": 12,
+          "end_percent": 36,
+          "ease": "smooth"
+        },
+        {
+          "kind": "rect",
+          "x": 870,
+          "y": 341,
+          "width": 42,
+          "height": 27,
+          "fill": "ink",
+          "radius": 8,
+          "visible_start_percent": 12,
+          "visible_end_percent": 36,
+          "from": {
+            "x": 780,
+            "y": 341
+          },
+          "start_percent": 12,
+          "end_percent": 36,
+          "ease": "smooth"
+        },
+        {
+          "kind": "circle",
+          "cx": 882,
+          "cy": 354,
+          "r": 4,
+          "fill": "ice",
+          "visible_start_percent": 12,
+          "visible_end_percent": 36,
+          "from": {
+            "cx": 792,
+            "cy": 354
+          },
+          "start_percent": 12,
+          "end_percent": 36,
+          "ease": "smooth"
+        },
+        {
+          "kind": "circle",
+          "cx": 900,
+          "cy": 354,
+          "r": 4,
+          "fill": "ice",
+          "visible_start_percent": 12,
+          "visible_end_percent": 36,
+          "from": {
+            "cx": 810,
+            "cy": 354
+          },
+          "start_percent": 12,
+          "end_percent": 36,
+          "ease": "smooth"
+        },
+        {
+          "kind": "rect",
+          "x": 879,
+          "y": 373,
+          "width": 24,
+          "height": 7,
+          "fill": "blue",
+          "radius": 3,
+          "visible_start_percent": 12,
+          "visible_end_percent": 36,
+          "from": {
+            "x": 789,
+            "y": 373
+          },
+          "start_percent": 12,
+          "end_percent": 36,
+          "ease": "smooth"
+        },
+        {
+          "kind": "rect",
+          "x": 888,
+          "y": 321,
+          "width": 6,
+          "height": 12,
+          "fill": "cyan",
+          "radius": 3,
+          "visible_start_percent": 12,
+          "visible_end_percent": 36,
+          "from": {
+            "x": 798,
+            "y": 321
+          },
+          "start_percent": 12,
+          "end_percent": 36,
+          "ease": "smooth"
+        },
+        {
+          "kind": "circle",
+          "cx": 891,
+          "cy": 320,
+          "r": 5,
+          "fill": "yellow",
+          "visible_start_percent": 12,
+          "visible_end_percent": 36,
+          "from": {
+            "cx": 801,
+            "cy": 320
+          },
+          "start_percent": 12,
+          "end_percent": 36,
+          "ease": "smooth"
+        },
+        {
+          "kind": "rect",
+          "x": 918,
+          "y": 350,
+          "width": 9,
+          "height": 10,
+          "fill": "yellow",
+          "radius": 3,
+          "visible_start_percent": 12,
+          "visible_end_percent": 36,
+          "from": {
+            "x": 828,
+            "y": 350
+          },
+          "start_percent": 12,
+          "end_percent": 36,
+          "ease": "smooth"
+        },
+        {
+          "kind": "rect",
+          "x": 864,
+          "y": 331,
+          "width": 54,
+          "height": 49,
+          "fill": "cyan",
+          "radius": 12,
+          "visible_start_percent": 37,
+          "visible_end_percent": 39
+        },
+        {
+          "kind": "rect",
+          "x": 870,
+          "y": 341,
+          "width": 42,
+          "height": 27,
+          "fill": "ink",
+          "radius": 8,
+          "visible_start_percent": 37,
+          "visible_end_percent": 39
+        },
+        {
+          "kind": "circle",
+          "cx": 882,
+          "cy": 354,
+          "r": 4,
+          "fill": "ice",
+          "visible_start_percent": 37,
+          "visible_end_percent": 39
+        },
+        {
+          "kind": "circle",
+          "cx": 900,
+          "cy": 354,
+          "r": 4,
+          "fill": "ice",
+          "visible_start_percent": 37,
+          "visible_end_percent": 39
+        },
+        {
+          "kind": "rect",
+          "x": 879,
+          "y": 373,
+          "width": 24,
+          "height": 7,
+          "fill": "blue",
+          "radius": 3,
+          "visible_start_percent": 37,
+          "visible_end_percent": 39
+        },
+        {
+          "kind": "rect",
+          "x": 888,
+          "y": 321,
+          "width": 6,
+          "height": 12,
+          "fill": "cyan",
+          "radius": 3,
+          "visible_start_percent": 37,
+          "visible_end_percent": 39
+        },
+        {
+          "kind": "circle",
+          "cx": 891,
+          "cy": 320,
+          "r": 5,
+          "fill": "yellow",
+          "visible_start_percent": 37,
+          "visible_end_percent": 39
+        },
+        {
+          "kind": "rect",
+          "x": 918,
+          "y": 350,
+          "width": 9,
+          "height": 10,
+          "fill": "yellow",
+          "radius": 3,
+          "visible_start_percent": 37,
+          "visible_end_percent": 39
+        },
+        {
+          "kind": "rect",
+          "x": 954,
+          "y": 331,
+          "width": 54,
+          "height": 49,
+          "fill": "cyan",
+          "radius": 12,
+          "visible_start_percent": 40,
+          "visible_end_percent": 64,
+          "from": {
+            "x": 864,
+            "y": 331
+          },
+          "start_percent": 40,
+          "end_percent": 64,
+          "ease": "smooth"
+        },
+        {
+          "kind": "rect",
+          "x": 960,
+          "y": 341,
+          "width": 42,
+          "height": 27,
+          "fill": "ink",
+          "radius": 8,
+          "visible_start_percent": 40,
+          "visible_end_percent": 64,
+          "from": {
+            "x": 870,
+            "y": 341
+          },
+          "start_percent": 40,
+          "end_percent": 64,
+          "ease": "smooth"
+        },
+        {
+          "kind": "circle",
+          "cx": 972,
+          "cy": 354,
+          "r": 4,
+          "fill": "ice",
+          "visible_start_percent": 40,
+          "visible_end_percent": 64,
+          "from": {
+            "cx": 882,
+            "cy": 354
+          },
+          "start_percent": 40,
+          "end_percent": 64,
+          "ease": "smooth"
+        },
+        {
+          "kind": "circle",
+          "cx": 990,
+          "cy": 354,
+          "r": 4,
+          "fill": "ice",
+          "visible_start_percent": 40,
+          "visible_end_percent": 64,
+          "from": {
+            "cx": 900,
+            "cy": 354
+          },
+          "start_percent": 40,
+          "end_percent": 64,
+          "ease": "smooth"
+        },
+        {
+          "kind": "rect",
+          "x": 969,
+          "y": 373,
+          "width": 24,
+          "height": 7,
+          "fill": "blue",
+          "radius": 3,
+          "visible_start_percent": 40,
+          "visible_end_percent": 64,
+          "from": {
+            "x": 879,
+            "y": 373
+          },
+          "start_percent": 40,
+          "end_percent": 64,
+          "ease": "smooth"
+        },
+        {
+          "kind": "rect",
+          "x": 978,
+          "y": 321,
+          "width": 6,
+          "height": 12,
+          "fill": "cyan",
+          "radius": 3,
+          "visible_start_percent": 40,
+          "visible_end_percent": 64,
+          "from": {
+            "x": 888,
+            "y": 321
+          },
+          "start_percent": 40,
+          "end_percent": 64,
+          "ease": "smooth"
+        },
+        {
+          "kind": "circle",
+          "cx": 981,
+          "cy": 320,
+          "r": 5,
+          "fill": "yellow",
+          "visible_start_percent": 40,
+          "visible_end_percent": 64,
+          "from": {
+            "cx": 891,
+            "cy": 320
+          },
+          "start_percent": 40,
+          "end_percent": 64,
+          "ease": "smooth"
+        },
+        {
+          "kind": "rect",
+          "x": 1008,
+          "y": 350,
+          "width": 9,
+          "height": 10,
+          "fill": "yellow",
+          "radius": 3,
+          "visible_start_percent": 40,
+          "visible_end_percent": 64,
+          "from": {
+            "x": 918,
+            "y": 350
+          },
+          "start_percent": 40,
+          "end_percent": 64,
+          "ease": "smooth"
+        },
+        {
+          "kind": "rect",
+          "x": 954,
+          "y": 331,
+          "width": 54,
+          "height": 49,
+          "fill": "cyan",
+          "radius": 12,
+          "visible_start_percent": 65,
+          "visible_end_percent": 67
+        },
+        {
+          "kind": "rect",
+          "x": 960,
+          "y": 341,
+          "width": 42,
+          "height": 27,
+          "fill": "ink",
+          "radius": 8,
+          "visible_start_percent": 65,
+          "visible_end_percent": 67
+        },
+        {
+          "kind": "circle",
+          "cx": 972,
+          "cy": 354,
+          "r": 4,
+          "fill": "ice",
+          "visible_start_percent": 65,
+          "visible_end_percent": 67
+        },
+        {
+          "kind": "circle",
+          "cx": 990,
+          "cy": 354,
+          "r": 4,
+          "fill": "ice",
+          "visible_start_percent": 65,
+          "visible_end_percent": 67
+        },
+        {
+          "kind": "rect",
+          "x": 969,
+          "y": 373,
+          "width": 24,
+          "height": 7,
+          "fill": "blue",
+          "radius": 3,
+          "visible_start_percent": 65,
+          "visible_end_percent": 67
+        },
+        {
+          "kind": "rect",
+          "x": 978,
+          "y": 321,
+          "width": 6,
+          "height": 12,
+          "fill": "cyan",
+          "radius": 3,
+          "visible_start_percent": 65,
+          "visible_end_percent": 67
+        },
+        {
+          "kind": "circle",
+          "cx": 981,
+          "cy": 320,
+          "r": 5,
+          "fill": "yellow",
+          "visible_start_percent": 65,
+          "visible_end_percent": 67
+        },
+        {
+          "kind": "rect",
+          "x": 1008,
+          "y": 350,
+          "width": 9,
+          "height": 10,
+          "fill": "yellow",
+          "radius": 3,
+          "visible_start_percent": 65,
+          "visible_end_percent": 67
+        },
+        {
+          "kind": "rect",
+          "x": 1044,
+          "y": 331,
+          "width": 54,
+          "height": 49,
+          "fill": "cyan",
+          "radius": 12,
+          "visible_start_percent": 68,
+          "visible_end_percent": 92,
+          "from": {
+            "x": 954,
+            "y": 331
+          },
+          "start_percent": 68,
+          "end_percent": 92,
+          "ease": "smooth"
+        },
+        {
+          "kind": "rect",
+          "x": 1050,
+          "y": 341,
+          "width": 42,
+          "height": 27,
+          "fill": "ink",
+          "radius": 8,
+          "visible_start_percent": 68,
+          "visible_end_percent": 92,
+          "from": {
+            "x": 960,
+            "y": 341
+          },
+          "start_percent": 68,
+          "end_percent": 92,
+          "ease": "smooth"
+        },
+        {
+          "kind": "circle",
+          "cx": 1062,
+          "cy": 354,
+          "r": 4,
+          "fill": "ice",
+          "visible_start_percent": 68,
+          "visible_end_percent": 92,
+          "from": {
+            "cx": 972,
+            "cy": 354
+          },
+          "start_percent": 68,
+          "end_percent": 92,
+          "ease": "smooth"
+        },
+        {
+          "kind": "circle",
+          "cx": 1080,
+          "cy": 354,
+          "r": 4,
+          "fill": "ice",
+          "visible_start_percent": 68,
+          "visible_end_percent": 92,
+          "from": {
+            "cx": 990,
+            "cy": 354
+          },
+          "start_percent": 68,
+          "end_percent": 92,
+          "ease": "smooth"
+        },
+        {
+          "kind": "rect",
+          "x": 1059,
+          "y": 373,
+          "width": 24,
+          "height": 7,
+          "fill": "blue",
+          "radius": 3,
+          "visible_start_percent": 68,
+          "visible_end_percent": 92,
+          "from": {
+            "x": 969,
+            "y": 373
+          },
+          "start_percent": 68,
+          "end_percent": 92,
+          "ease": "smooth"
+        },
+        {
+          "kind": "rect",
+          "x": 1068,
+          "y": 321,
+          "width": 6,
+          "height": 12,
+          "fill": "cyan",
+          "radius": 3,
+          "visible_start_percent": 68,
+          "visible_end_percent": 92,
+          "from": {
+            "x": 978,
+            "y": 321
+          },
+          "start_percent": 68,
+          "end_percent": 92,
+          "ease": "smooth"
+        },
+        {
+          "kind": "circle",
+          "cx": 1071,
+          "cy": 320,
+          "r": 5,
+          "fill": "yellow",
+          "visible_start_percent": 68,
+          "visible_end_percent": 92,
+          "from": {
+            "cx": 981,
+            "cy": 320
+          },
+          "start_percent": 68,
+          "end_percent": 92,
+          "ease": "smooth"
+        },
+        {
+          "kind": "rect",
+          "x": 1098,
+          "y": 350,
+          "width": 9,
+          "height": 10,
+          "fill": "yellow",
+          "radius": 3,
+          "visible_start_percent": 68,
+          "visible_end_percent": 92,
+          "from": {
+            "x": 1008,
+            "y": 350
+          },
+          "start_percent": 68,
+          "end_percent": 92,
+          "ease": "smooth"
+        },
+        {
+          "kind": "rect",
+          "x": 1044,
+          "y": 331,
+          "width": 54,
+          "height": 49,
+          "fill": "cyan",
+          "radius": 12,
+          "visible_start_percent": 93,
+          "visible_end_percent": 100
+        },
+        {
+          "kind": "rect",
+          "x": 1050,
+          "y": 341,
+          "width": 42,
+          "height": 27,
+          "fill": "ink",
+          "radius": 8,
+          "visible_start_percent": 93,
+          "visible_end_percent": 100
+        },
+        {
+          "kind": "circle",
+          "cx": 1062,
+          "cy": 354,
+          "r": 4,
+          "fill": "ice",
+          "visible_start_percent": 93,
+          "visible_end_percent": 100
+        },
+        {
+          "kind": "circle",
+          "cx": 1080,
+          "cy": 354,
+          "r": 4,
+          "fill": "ice",
+          "visible_start_percent": 93,
+          "visible_end_percent": 100
+        },
+        {
+          "kind": "rect",
+          "x": 1059,
+          "y": 373,
+          "width": 24,
+          "height": 7,
+          "fill": "blue",
+          "radius": 3,
+          "visible_start_percent": 93,
+          "visible_end_percent": 100
+        },
+        {
+          "kind": "rect",
+          "x": 1068,
+          "y": 321,
+          "width": 6,
+          "height": 12,
+          "fill": "cyan",
+          "radius": 3,
+          "visible_start_percent": 93,
+          "visible_end_percent": 100
+        },
+        {
+          "kind": "circle",
+          "cx": 1071,
+          "cy": 320,
+          "r": 5,
+          "fill": "yellow",
+          "visible_start_percent": 93,
+          "visible_end_percent": 100
+        },
+        {
+          "kind": "rect",
+          "x": 1098,
+          "y": 350,
+          "width": 9,
+          "height": 10,
+          "fill": "yellow",
+          "radius": 3,
+          "visible_start_percent": 93,
+          "visible_end_percent": 100
+        },
+        {
+          "kind": "text",
+          "x": 98,
+          "y": 456,
+          "value": "i = 0    /    powtórzenie 1 z 3",
+          "font_size": 26,
+          "fill": "yellow",
+          "visible_start_percent": 12,
+          "visible_end_percent": 36
+        },
+        {
+          "kind": "text",
+          "x": 98,
+          "y": 456,
+          "value": "i = 1    /    powtórzenie 2 z 3",
+          "font_size": 26,
+          "fill": "yellow",
+          "visible_start_percent": 40,
+          "visible_end_percent": 64
+        },
+        {
+          "kind": "text",
+          "x": 98,
+          "y": 456,
+          "value": "i = 2    /    powtórzenie 3 z 3",
+          "font_size": 26,
+          "fill": "yellow",
+          "visible_start_percent": 68,
+          "visible_end_percent": 92
+        },
+        {
+          "kind": "text",
+          "x": 98,
+          "y": 478,
+          "value": "Pętla zakończona",
+          "font_size": 26,
+          "fill": "green",
+          "visible_start_percent": 93,
+          "visible_end_percent": 100
+        }
+      ]
+    },
+    {
+      "duration": 13,
+      "background": "ink",
+      "voice": "pl-PL-MarekNeural",
+      "fallback_voice": "pl",
+      "voice_rate": "-5%",
+      "narration": "Co jeśli na drodze jest ściana? Funkcja wall ahead zwraca prawdę. Python wybiera pierwszą część warunku i robot skręca w prawo. Nie przejeżdża przez ścianę.",
+      "elements": [
+        {
+          "kind": "rect",
+          "x": 0,
+          "y": 0,
+          "width": 1280,
+          "height": 8,
+          "fill": "cyan",
+          "radius": 0
+        },
+        {
+          "kind": "text",
+          "x": 58,
+          "y": 54,
+          "value": "PYTHON  /  04",
+          "font_size": 21,
+          "fill": "cyan"
+        },
+        {
+          "kind": "text",
+          "x": 58,
+          "y": 112,
+          "value": "Warunek: przeszkoda",
+          "font_size": 48,
+          "fill": "white",
+          "weight": "bold"
+        },
+        {
+          "kind": "text",
+          "x": 60,
+          "y": 151,
+          "value": "Robot sprawdza pole przed sobą.",
+          "font_size": 24,
+          "fill": "muted"
+        },
+        {
+          "kind": "rect",
+          "x": 58,
+          "y": 170,
+          "width": 640,
+          "height": 385,
+          "fill": "panel",
+          "radius": 22
+        },
+        {
+          "kind": "rect",
+          "x": 76,
+          "y": 188,
+          "width": 604,
+          "height": 47,
+          "fill": "navy",
+          "radius": 10
+        },
+        {
+          "kind": "circle",
+          "cx": 96,
+          "cy": 211,
+          "r": 6,
+          "fill": "red"
+        },
+        {
+          "kind": "circle",
+          "cx": 116,
+          "cy": 211,
+          "r": 6,
+          "fill": "yellow"
+        },
+        {
+          "kind": "circle",
+          "cx": 136,
+          "cy": 211,
+          "r": 6,
+          "fill": "green"
+        },
+        {
+          "kind": "text",
+          "x": 162,
+          "y": 219,
+          "value": "robot.py",
+          "font_size": 22,
+          "fill": "ice"
+        },
+        {
+          "kind": "rect",
+          "x": 58,
+          "y": 574,
+          "width": 1162,
+          "height": 98,
+          "fill": "navy",
+          "radius": 18
+        },
+        {
+          "kind": "text",
+          "x": 80,
+          "y": 607,
+          "value": "ZAPAMIĘTAJ",
+          "font_size": 18,
+          "fill": "cyan"
+        },
+        {
+          "kind": "text",
+          "x": 80,
+          "y": 646,
+          "value": "Gdy warunek jest prawdziwy, wykonuje się blok if.",
+          "font_size": 27,
+          "fill": "white"
+        },
+        {
+          "kind": "rect",
+          "x": 80,
+          "y": 249,
+          "width": 596,
+          "height": 49,
+          "fill": "slate",
+          "radius": 7,
+          "visible_start_percent": 0,
+          "visible_end_percent": 39
+        },
+        {
+          "kind": "rect",
+          "x": 80,
+          "y": 249,
+          "width": 5,
+          "height": 49,
+          "fill": "cyan",
+          "radius": 2,
+          "visible_start_percent": 0,
+          "visible_end_percent": 39
+        },
+        {
+          "kind": "rect",
+          "x": 80,
+          "y": 303,
+          "width": 596,
+          "height": 49,
+          "fill": "slate",
+          "radius": 7,
+          "visible_start_percent": 40,
+          "visible_end_percent": 100
+        },
+        {
+          "kind": "rect",
+          "x": 80,
+          "y": 303,
+          "width": 5,
+          "height": 49,
+          "fill": "cyan",
+          "radius": 2,
+          "visible_start_percent": 40,
+          "visible_end_percent": 100
+        },
+        {
+          "kind": "text",
+          "x": 96,
+          "y": 282,
+          "value": "1",
+          "font_size": 22,
+          "fill": "muted"
+        },
+        {
+          "kind": "text",
+          "x": 146,
+          "y": 282,
+          "value": "if wall_ahead():",
+          "font_size": 30,
+          "fill": "purple"
+        },
+        {
+          "kind": "text",
+          "x": 96,
+          "y": 336,
+          "value": "2",
+          "font_size": 22,
+          "fill": "muted"
+        },
+        {
+          "kind": "text",
+          "x": 184,
+          "y": 336,
+          "value": "turn_right()",
+          "font_size": 30,
+          "fill": "ice"
+        },
+        {
+          "kind": "text",
+          "x": 96,
+          "y": 390,
+          "value": "3",
+          "font_size": 22,
+          "fill": "muted"
+        },
+        {
+          "kind": "text",
+          "x": 146,
+          "y": 390,
+          "value": "else:",
+          "font_size": 30,
+          "fill": "purple"
+        },
+        {
+          "kind": "text",
+          "x": 96,
+          "y": 444,
+          "value": "4",
+          "font_size": 22,
+          "fill": "muted"
+        },
+        {
+          "kind": "text",
+          "x": 184,
+          "y": 444,
+          "value": "move()",
+          "font_size": 30,
+          "fill": "ice"
+        },
+        {
+          "kind": "rect",
+          "x": 730,
+          "y": 170,
+          "width": 490,
+          "height": 385,
+          "fill": "panel",
+          "radius": 22
+        },
+        {
+          "kind": "text",
+          "x": 756,
+          "y": 205,
+          "value": "PLANSZA ROBOTA",
+          "font_size": 21,
+          "fill": "muted"
+        },
+        {
+          "kind": "rect",
+          "x": 756,
+          "y": 220,
+          "width": 86,
+          "height": 86,
+          "fill": "navy",
+          "radius": 8
+        },
+        {
+          "kind": "circle",
+          "cx": 799,
+          "cy": 263,
+          "r": 2,
+          "fill": "slate"
+        },
+        {
+          "kind": "rect",
+          "x": 846,
+          "y": 220,
+          "width": 86,
+          "height": 86,
+          "fill": "navy",
+          "radius": 8
+        },
+        {
+          "kind": "circle",
+          "cx": 889,
+          "cy": 263,
+          "r": 2,
+          "fill": "slate"
+        },
+        {
+          "kind": "rect",
+          "x": 936,
+          "y": 220,
+          "width": 86,
+          "height": 86,
+          "fill": "navy",
+          "radius": 8
+        },
+        {
+          "kind": "circle",
+          "cx": 979,
+          "cy": 263,
+          "r": 2,
+          "fill": "slate"
+        },
+        {
+          "kind": "rect",
+          "x": 1026,
+          "y": 220,
+          "width": 86,
+          "height": 86,
+          "fill": "navy",
+          "radius": 8
+        },
+        {
+          "kind": "circle",
+          "cx": 1069,
+          "cy": 263,
+          "r": 2,
+          "fill": "slate"
+        },
+        {
+          "kind": "rect",
+          "x": 1116,
+          "y": 220,
+          "width": 86,
+          "height": 86,
+          "fill": "navy",
+          "radius": 8
+        },
+        {
+          "kind": "circle",
+          "cx": 1159,
+          "cy": 263,
+          "r": 2,
+          "fill": "slate"
+        },
+        {
+          "kind": "rect",
+          "x": 756,
+          "y": 310,
+          "width": 86,
+          "height": 86,
+          "fill": "navy",
+          "radius": 8
+        },
+        {
+          "kind": "circle",
+          "cx": 799,
+          "cy": 353,
+          "r": 2,
+          "fill": "slate"
+        },
+        {
+          "kind": "rect",
+          "x": 846,
+          "y": 310,
+          "width": 86,
+          "height": 86,
+          "fill": "navy",
+          "radius": 8
+        },
+        {
+          "kind": "circle",
+          "cx": 889,
+          "cy": 353,
+          "r": 2,
+          "fill": "slate"
+        },
+        {
+          "kind": "rect",
+          "x": 936,
+          "y": 310,
+          "width": 86,
+          "height": 86,
+          "fill": "slate",
+          "radius": 8
+        },
+        {
+          "kind": "rect",
+          "x": 946,
+          "y": 323,
+          "width": 66,
+          "height": 8,
+          "fill": "muted",
+          "radius": 4
+        },
+        {
+          "kind": "rect",
+          "x": 946,
+          "y": 345,
+          "width": 66,
+          "height": 8,
+          "fill": "muted",
+          "radius": 4
+        },
+        {
+          "kind": "rect",
+          "x": 946,
+          "y": 367,
+          "width": 66,
+          "height": 8,
+          "fill": "muted",
+          "radius": 4
+        },
+        {
+          "kind": "rect",
+          "x": 1026,
+          "y": 310,
+          "width": 86,
+          "height": 86,
+          "fill": "navy",
+          "radius": 8
+        },
+        {
+          "kind": "circle",
+          "cx": 1069,
+          "cy": 353,
+          "r": 2,
+          "fill": "slate"
+        },
+        {
+          "kind": "rect",
+          "x": 1116,
+          "y": 310,
+          "width": 86,
+          "height": 86,
+          "fill": "navy",
+          "radius": 8
+        },
+        {
+          "kind": "circle",
+          "cx": 1159,
+          "cy": 353,
+          "r": 2,
+          "fill": "slate"
+        },
+        {
+          "kind": "rect",
+          "x": 756,
+          "y": 400,
+          "width": 86,
+          "height": 86,
+          "fill": "navy",
+          "radius": 8
+        },
+        {
+          "kind": "circle",
+          "cx": 799,
+          "cy": 443,
+          "r": 2,
+          "fill": "slate"
+        },
+        {
+          "kind": "rect",
+          "x": 846,
+          "y": 400,
+          "width": 86,
+          "height": 86,
+          "fill": "navy",
+          "radius": 8
+        },
+        {
+          "kind": "circle",
+          "cx": 889,
+          "cy": 443,
+          "r": 2,
+          "fill": "slate"
+        },
+        {
+          "kind": "rect",
+          "x": 936,
+          "y": 400,
+          "width": 86,
+          "height": 86,
+          "fill": "navy",
+          "radius": 8
+        },
+        {
+          "kind": "circle",
+          "cx": 979,
+          "cy": 443,
+          "r": 2,
+          "fill": "slate"
+        },
+        {
+          "kind": "rect",
+          "x": 1026,
+          "y": 400,
+          "width": 86,
+          "height": 86,
+          "fill": "navy",
+          "radius": 8
+        },
+        {
+          "kind": "circle",
+          "cx": 1069,
+          "cy": 443,
+          "r": 2,
+          "fill": "slate"
+        },
+        {
+          "kind": "rect",
+          "x": 1116,
+          "y": 400,
+          "width": 86,
+          "height": 86,
+          "fill": "navy",
+          "radius": 8
+        },
+        {
+          "kind": "circle",
+          "cx": 1159,
+          "cy": 443,
+          "r": 2,
+          "fill": "slate"
+        },
+        {
+          "kind": "rect",
+          "x": 864,
+          "y": 331,
+          "width": 54,
+          "height": 49,
+          "fill": "cyan",
+          "radius": 12,
+          "visible_start_percent": 0,
+          "visible_end_percent": 59
+        },
+        {
+          "kind": "rect",
+          "x": 870,
+          "y": 341,
+          "width": 42,
+          "height": 27,
+          "fill": "ink",
+          "radius": 8,
+          "visible_start_percent": 0,
+          "visible_end_percent": 59
+        },
+        {
+          "kind": "circle",
+          "cx": 882,
+          "cy": 354,
+          "r": 4,
+          "fill": "ice",
+          "visible_start_percent": 0,
+          "visible_end_percent": 59
+        },
+        {
+          "kind": "circle",
+          "cx": 900,
+          "cy": 354,
+          "r": 4,
+          "fill": "ice",
+          "visible_start_percent": 0,
+          "visible_end_percent": 59
+        },
+        {
+          "kind": "rect",
+          "x": 879,
+          "y": 373,
+          "width": 24,
+          "height": 7,
+          "fill": "blue",
+          "radius": 3,
+          "visible_start_percent": 0,
+          "visible_end_percent": 59
+        },
+        {
+          "kind": "rect",
+          "x": 888,
+          "y": 321,
+          "width": 6,
+          "height": 12,
+          "fill": "cyan",
+          "radius": 3,
+          "visible_start_percent": 0,
+          "visible_end_percent": 59
+        },
+        {
+          "kind": "circle",
+          "cx": 891,
+          "cy": 320,
+          "r": 5,
+          "fill": "yellow",
+          "visible_start_percent": 0,
+          "visible_end_percent": 59
+        },
+        {
+          "kind": "rect",
+          "x": 918,
+          "y": 350,
+          "width": 9,
+          "height": 10,
+          "fill": "yellow",
+          "radius": 3,
+          "visible_start_percent": 0,
+          "visible_end_percent": 59
+        },
+        {
+          "kind": "rect",
+          "x": 864,
+          "y": 331,
+          "width": 54,
+          "height": 49,
+          "fill": "cyan",
+          "radius": 12,
+          "visible_start_percent": 60,
+          "visible_end_percent": 100
+        },
+        {
+          "kind": "rect",
+          "x": 870,
+          "y": 341,
+          "width": 42,
+          "height": 27,
+          "fill": "ink",
+          "radius": 8,
+          "visible_start_percent": 60,
+          "visible_end_percent": 100
+        },
+        {
+          "kind": "circle",
+          "cx": 882,
+          "cy": 354,
+          "r": 4,
+          "fill": "ice",
+          "visible_start_percent": 60,
+          "visible_end_percent": 100
+        },
+        {
+          "kind": "circle",
+          "cx": 900,
+          "cy": 354,
+          "r": 4,
+          "fill": "ice",
+          "visible_start_percent": 60,
+          "visible_end_percent": 100
+        },
+        {
+          "kind": "rect",
+          "x": 879,
+          "y": 373,
+          "width": 24,
+          "height": 7,
+          "fill": "blue",
+          "radius": 3,
+          "visible_start_percent": 60,
+          "visible_end_percent": 100
+        },
+        {
+          "kind": "rect",
+          "x": 888,
+          "y": 321,
+          "width": 6,
+          "height": 12,
+          "fill": "cyan",
+          "radius": 3,
+          "visible_start_percent": 60,
+          "visible_end_percent": 100
+        },
+        {
+          "kind": "circle",
+          "cx": 891,
+          "cy": 320,
+          "r": 5,
+          "fill": "yellow",
+          "visible_start_percent": 60,
+          "visible_end_percent": 100
+        },
+        {
+          "kind": "rect",
+          "x": 886,
+          "y": 380,
+          "width": 10,
+          "height": 9,
+          "fill": "yellow",
+          "radius": 3,
+          "visible_start_percent": 60,
+          "visible_end_percent": 100
+        },
+        {
+          "kind": "text",
+          "x": 98,
+          "y": 514,
+          "value": "wall_ahead() → True",
+          "font_size": 26,
+          "fill": "yellow",
+          "visible_start_percent": 16,
+          "visible_end_percent": 100
+        },
+        {
+          "kind": "text",
+          "x": 755,
+          "y": 530,
+          "value": "ŚCIANA  /  skręt zamiast ruchu",
+          "font_size": 20,
+          "fill": "yellow",
+          "visible_start_percent": 60,
+          "visible_end_percent": 100
+        }
+      ]
+    },
+    {
+      "duration": 12,
+      "background": "ink",
+      "voice": "pl-PL-MarekNeural",
+      "fallback_voice": "pl",
+      "voice_rate": "-5%",
+      "narration": "Teraz przed robotem nie ma ściany. Warunek zwraca fałsz. Python pomija skręt, przechodzi do else i wykonuje ruch do przodu.",
+      "elements": [
+        {
+          "kind": "rect",
+          "x": 0,
+          "y": 0,
+          "width": 1280,
+          "height": 8,
+          "fill": "cyan",
+          "radius": 0
+        },
+        {
+          "kind": "text",
+          "x": 58,
+          "y": 54,
+          "value": "PYTHON  /  05",
+          "font_size": 21,
+          "fill": "cyan"
+        },
+        {
+          "kind": "text",
+          "x": 58,
+          "y": 112,
+          "value": "Warunek: wolna droga",
+          "font_size": 48,
+          "fill": "white",
+          "weight": "bold"
+        },
+        {
+          "kind": "text",
+          "x": 60,
+          "y": 151,
+          "value": "Ten sam program, inne otoczenie.",
+          "font_size": 24,
+          "fill": "muted"
+        },
+        {
+          "kind": "rect",
+          "x": 58,
+          "y": 170,
+          "width": 640,
+          "height": 385,
+          "fill": "panel",
+          "radius": 22
+        },
+        {
+          "kind": "rect",
+          "x": 76,
+          "y": 188,
+          "width": 604,
+          "height": 47,
+          "fill": "navy",
+          "radius": 10
+        },
+        {
+          "kind": "circle",
+          "cx": 96,
+          "cy": 211,
+          "r": 6,
+          "fill": "red"
+        },
+        {
+          "kind": "circle",
+          "cx": 116,
+          "cy": 211,
+          "r": 6,
+          "fill": "yellow"
+        },
+        {
+          "kind": "circle",
+          "cx": 136,
+          "cy": 211,
+          "r": 6,
+          "fill": "green"
+        },
+        {
+          "kind": "text",
+          "x": 162,
+          "y": 219,
+          "value": "robot.py",
+          "font_size": 22,
+          "fill": "ice"
+        },
+        {
+          "kind": "rect",
+          "x": 58,
+          "y": 574,
+          "width": 1162,
+          "height": 98,
+          "fill": "navy",
+          "radius": 18
+        },
+        {
+          "kind": "text",
+          "x": 80,
+          "y": 607,
+          "value": "ZAPAMIĘTAJ",
+          "font_size": 18,
+          "fill": "cyan"
+        },
+        {
+          "kind": "text",
+          "x": 80,
+          "y": 646,
+          "value": "Gdy warunek jest fałszywy, wykonuje się blok else.",
+          "font_size": 27,
+          "fill": "white"
+        },
+        {
+          "kind": "rect",
+          "x": 80,
+          "y": 249,
+          "width": 596,
+          "height": 49,
+          "fill": "slate",
+          "radius": 7,
+          "visible_start_percent": 0,
+          "visible_end_percent": 35
+        },
+        {
+          "kind": "rect",
+          "x": 80,
+          "y": 249,
+          "width": 5,
+          "height": 49,
+          "fill": "cyan",
+          "radius": 2,
+          "visible_start_percent": 0,
+          "visible_end_percent": 35
+        },
+        {
+          "kind": "rect",
+          "x": 80,
+          "y": 357,
+          "width": 596,
+          "height": 49,
+          "fill": "slate",
+          "radius": 7,
+          "visible_start_percent": 36,
+          "visible_end_percent": 49
+        },
+        {
+          "kind": "rect",
+          "x": 80,
+          "y": 357,
+          "width": 5,
+          "height": 49,
+          "fill": "cyan",
+          "radius": 2,
+          "visible_start_percent": 36,
+          "visible_end_percent": 49
+        },
+        {
+          "kind": "rect",
+          "x": 80,
+          "y": 411,
+          "width": 596,
+          "height": 49,
+          "fill": "slate",
+          "radius": 7,
+          "visible_start_percent": 50,
+          "visible_end_percent": 100
+        },
+        {
+          "kind": "rect",
+          "x": 80,
+          "y": 411,
+          "width": 5,
+          "height": 49,
+          "fill": "cyan",
+          "radius": 2,
+          "visible_start_percent": 50,
+          "visible_end_percent": 100
+        },
+        {
+          "kind": "text",
+          "x": 96,
+          "y": 282,
+          "value": "1",
+          "font_size": 22,
+          "fill": "muted"
+        },
+        {
+          "kind": "text",
+          "x": 146,
+          "y": 282,
+          "value": "if wall_ahead():",
+          "font_size": 30,
+          "fill": "purple"
+        },
+        {
+          "kind": "text",
+          "x": 96,
+          "y": 336,
+          "value": "2",
+          "font_size": 22,
+          "fill": "muted"
+        },
+        {
+          "kind": "text",
+          "x": 184,
+          "y": 336,
+          "value": "turn_right()",
+          "font_size": 30,
+          "fill": "ice"
+        },
+        {
+          "kind": "text",
+          "x": 96,
+          "y": 390,
+          "value": "3",
+          "font_size": 22,
+          "fill": "muted"
+        },
+        {
+          "kind": "text",
+          "x": 146,
+          "y": 390,
+          "value": "else:",
+          "font_size": 30,
+          "fill": "purple"
+        },
+        {
+          "kind": "text",
+          "x": 96,
+          "y": 444,
+          "value": "4",
+          "font_size": 22,
+          "fill": "muted"
+        },
+        {
+          "kind": "text",
+          "x": 184,
+          "y": 444,
+          "value": "move()",
+          "font_size": 30,
+          "fill": "ice"
+        },
+        {
+          "kind": "rect",
+          "x": 730,
+          "y": 170,
+          "width": 490,
+          "height": 385,
+          "fill": "panel",
+          "radius": 22
+        },
+        {
+          "kind": "text",
+          "x": 756,
+          "y": 205,
+          "value": "PLANSZA ROBOTA",
+          "font_size": 21,
+          "fill": "muted"
+        },
+        {
+          "kind": "rect",
+          "x": 756,
+          "y": 220,
+          "width": 86,
+          "height": 86,
+          "fill": "navy",
+          "radius": 8
+        },
+        {
+          "kind": "circle",
+          "cx": 799,
+          "cy": 263,
+          "r": 2,
+          "fill": "slate"
+        },
+        {
+          "kind": "rect",
+          "x": 846,
+          "y": 220,
+          "width": 86,
+          "height": 86,
+          "fill": "navy",
+          "radius": 8
+        },
+        {
+          "kind": "circle",
+          "cx": 889,
+          "cy": 263,
+          "r": 2,
+          "fill": "slate"
+        },
+        {
+          "kind": "rect",
+          "x": 936,
+          "y": 220,
+          "width": 86,
+          "height": 86,
+          "fill": "navy",
+          "radius": 8
+        },
+        {
+          "kind": "circle",
+          "cx": 979,
+          "cy": 263,
+          "r": 2,
+          "fill": "slate"
+        },
+        {
+          "kind": "rect",
+          "x": 1026,
+          "y": 220,
+          "width": 86,
+          "height": 86,
+          "fill": "navy",
+          "radius": 8
+        },
+        {
+          "kind": "circle",
+          "cx": 1069,
+          "cy": 263,
+          "r": 2,
+          "fill": "slate"
+        },
+        {
+          "kind": "rect",
+          "x": 1116,
+          "y": 220,
+          "width": 86,
+          "height": 86,
+          "fill": "navy",
+          "radius": 8
+        },
+        {
+          "kind": "circle",
+          "cx": 1159,
+          "cy": 263,
+          "r": 2,
+          "fill": "slate"
+        },
+        {
+          "kind": "rect",
+          "x": 756,
+          "y": 310,
+          "width": 86,
+          "height": 86,
+          "fill": "navy",
+          "radius": 8
+        },
+        {
+          "kind": "circle",
+          "cx": 799,
+          "cy": 353,
+          "r": 2,
+          "fill": "slate"
+        },
+        {
+          "kind": "rect",
+          "x": 846,
+          "y": 310,
+          "width": 86,
+          "height": 86,
+          "fill": "navy",
+          "radius": 8
+        },
+        {
+          "kind": "circle",
+          "cx": 889,
+          "cy": 353,
+          "r": 2,
+          "fill": "slate"
+        },
+        {
+          "kind": "rect",
+          "x": 936,
+          "y": 310,
+          "width": 86,
+          "height": 86,
+          "fill": "navy",
+          "radius": 8
+        },
+        {
+          "kind": "circle",
+          "cx": 979,
+          "cy": 353,
+          "r": 2,
+          "fill": "slate"
+        },
+        {
+          "kind": "rect",
+          "x": 1026,
+          "y": 310,
+          "width": 86,
+          "height": 86,
+          "fill": "navy",
+          "radius": 8
+        },
+        {
+          "kind": "circle",
+          "cx": 1069,
+          "cy": 353,
+          "r": 2,
+          "fill": "slate"
+        },
+        {
+          "kind": "rect",
+          "x": 1116,
+          "y": 310,
+          "width": 86,
+          "height": 86,
+          "fill": "navy",
+          "radius": 8
+        },
+        {
+          "kind": "circle",
+          "cx": 1159,
+          "cy": 353,
+          "r": 2,
+          "fill": "slate"
+        },
+        {
+          "kind": "rect",
+          "x": 756,
+          "y": 400,
+          "width": 86,
+          "height": 86,
+          "fill": "navy",
+          "radius": 8
+        },
+        {
+          "kind": "circle",
+          "cx": 799,
+          "cy": 443,
+          "r": 2,
+          "fill": "slate"
+        },
+        {
+          "kind": "rect",
+          "x": 846,
+          "y": 400,
+          "width": 86,
+          "height": 86,
+          "fill": "navy",
+          "radius": 8
+        },
+        {
+          "kind": "circle",
+          "cx": 889,
+          "cy": 443,
+          "r": 2,
+          "fill": "slate"
+        },
+        {
+          "kind": "rect",
+          "x": 936,
+          "y": 400,
+          "width": 86,
+          "height": 86,
+          "fill": "navy",
+          "radius": 8
+        },
+        {
+          "kind": "circle",
+          "cx": 979,
+          "cy": 443,
+          "r": 2,
+          "fill": "slate"
+        },
+        {
+          "kind": "rect",
+          "x": 1026,
+          "y": 400,
+          "width": 86,
+          "height": 86,
+          "fill": "navy",
+          "radius": 8
+        },
+        {
+          "kind": "circle",
+          "cx": 1069,
+          "cy": 443,
+          "r": 2,
+          "fill": "slate"
+        },
+        {
+          "kind": "rect",
+          "x": 1116,
+          "y": 400,
+          "width": 86,
+          "height": 86,
+          "fill": "navy",
+          "radius": 8
+        },
+        {
+          "kind": "circle",
+          "cx": 1159,
+          "cy": 443,
+          "r": 2,
+          "fill": "slate"
+        },
+        {
+          "kind": "rect",
+          "x": 864,
+          "y": 331,
+          "width": 54,
+          "height": 49,
+          "fill": "cyan",
+          "radius": 12,
+          "visible_start_percent": 0,
+          "visible_end_percent": 49
+        },
+        {
+          "kind": "rect",
+          "x": 870,
+          "y": 341,
+          "width": 42,
+          "height": 27,
+          "fill": "ink",
+          "radius": 8,
+          "visible_start_percent": 0,
+          "visible_end_percent": 49
+        },
+        {
+          "kind": "circle",
+          "cx": 882,
+          "cy": 354,
+          "r": 4,
+          "fill": "ice",
+          "visible_start_percent": 0,
+          "visible_end_percent": 49
+        },
+        {
+          "kind": "circle",
+          "cx": 900,
+          "cy": 354,
+          "r": 4,
+          "fill": "ice",
+          "visible_start_percent": 0,
+          "visible_end_percent": 49
+        },
+        {
+          "kind": "rect",
+          "x": 879,
+          "y": 373,
+          "width": 24,
+          "height": 7,
+          "fill": "blue",
+          "radius": 3,
+          "visible_start_percent": 0,
+          "visible_end_percent": 49
+        },
+        {
+          "kind": "rect",
+          "x": 888,
+          "y": 321,
+          "width": 6,
+          "height": 12,
+          "fill": "cyan",
+          "radius": 3,
+          "visible_start_percent": 0,
+          "visible_end_percent": 49
+        },
+        {
+          "kind": "circle",
+          "cx": 891,
+          "cy": 320,
+          "r": 5,
+          "fill": "yellow",
+          "visible_start_percent": 0,
+          "visible_end_percent": 49
+        },
+        {
+          "kind": "rect",
+          "x": 918,
+          "y": 350,
+          "width": 9,
+          "height": 10,
+          "fill": "yellow",
+          "radius": 3,
+          "visible_start_percent": 0,
+          "visible_end_percent": 49
+        },
+        {
+          "kind": "rect",
+          "x": 954,
+          "y": 331,
+          "width": 54,
+          "height": 49,
+          "fill": "cyan",
+          "radius": 12,
+          "visible_start_percent": 50,
+          "visible_end_percent": 84,
+          "from": {
+            "x": 864,
+            "y": 331
+          },
+          "start_percent": 50,
+          "end_percent": 84,
+          "ease": "smooth"
+        },
+        {
+          "kind": "rect",
+          "x": 960,
+          "y": 341,
+          "width": 42,
+          "height": 27,
+          "fill": "ink",
+          "radius": 8,
+          "visible_start_percent": 50,
+          "visible_end_percent": 84,
+          "from": {
+            "x": 870,
+            "y": 341
+          },
+          "start_percent": 50,
+          "end_percent": 84,
+          "ease": "smooth"
+        },
+        {
+          "kind": "circle",
+          "cx": 972,
+          "cy": 354,
+          "r": 4,
+          "fill": "ice",
+          "visible_start_percent": 50,
+          "visible_end_percent": 84,
+          "from": {
+            "cx": 882,
+            "cy": 354
+          },
+          "start_percent": 50,
+          "end_percent": 84,
+          "ease": "smooth"
+        },
+        {
+          "kind": "circle",
+          "cx": 990,
+          "cy": 354,
+          "r": 4,
+          "fill": "ice",
+          "visible_start_percent": 50,
+          "visible_end_percent": 84,
+          "from": {
+            "cx": 900,
+            "cy": 354
+          },
+          "start_percent": 50,
+          "end_percent": 84,
+          "ease": "smooth"
+        },
+        {
+          "kind": "rect",
+          "x": 969,
+          "y": 373,
+          "width": 24,
+          "height": 7,
+          "fill": "blue",
+          "radius": 3,
+          "visible_start_percent": 50,
+          "visible_end_percent": 84,
+          "from": {
+            "x": 879,
+            "y": 373
+          },
+          "start_percent": 50,
+          "end_percent": 84,
+          "ease": "smooth"
+        },
+        {
+          "kind": "rect",
+          "x": 978,
+          "y": 321,
+          "width": 6,
+          "height": 12,
+          "fill": "cyan",
+          "radius": 3,
+          "visible_start_percent": 50,
+          "visible_end_percent": 84,
+          "from": {
+            "x": 888,
+            "y": 321
+          },
+          "start_percent": 50,
+          "end_percent": 84,
+          "ease": "smooth"
+        },
+        {
+          "kind": "circle",
+          "cx": 981,
+          "cy": 320,
+          "r": 5,
+          "fill": "yellow",
+          "visible_start_percent": 50,
+          "visible_end_percent": 84,
+          "from": {
+            "cx": 891,
+            "cy": 320
+          },
+          "start_percent": 50,
+          "end_percent": 84,
+          "ease": "smooth"
+        },
+        {
+          "kind": "rect",
+          "x": 1008,
+          "y": 350,
+          "width": 9,
+          "height": 10,
+          "fill": "yellow",
+          "radius": 3,
+          "visible_start_percent": 50,
+          "visible_end_percent": 84,
+          "from": {
+            "x": 918,
+            "y": 350
+          },
+          "start_percent": 50,
+          "end_percent": 84,
+          "ease": "smooth"
+        },
+        {
+          "kind": "rect",
+          "x": 954,
+          "y": 331,
+          "width": 54,
+          "height": 49,
+          "fill": "cyan",
+          "radius": 12,
+          "visible_start_percent": 85,
+          "visible_end_percent": 100
+        },
+        {
+          "kind": "rect",
+          "x": 960,
+          "y": 341,
+          "width": 42,
+          "height": 27,
+          "fill": "ink",
+          "radius": 8,
+          "visible_start_percent": 85,
+          "visible_end_percent": 100
+        },
+        {
+          "kind": "circle",
+          "cx": 972,
+          "cy": 354,
+          "r": 4,
+          "fill": "ice",
+          "visible_start_percent": 85,
+          "visible_end_percent": 100
+        },
+        {
+          "kind": "circle",
+          "cx": 990,
+          "cy": 354,
+          "r": 4,
+          "fill": "ice",
+          "visible_start_percent": 85,
+          "visible_end_percent": 100
+        },
+        {
+          "kind": "rect",
+          "x": 969,
+          "y": 373,
+          "width": 24,
+          "height": 7,
+          "fill": "blue",
+          "radius": 3,
+          "visible_start_percent": 85,
+          "visible_end_percent": 100
+        },
+        {
+          "kind": "rect",
+          "x": 978,
+          "y": 321,
+          "width": 6,
+          "height": 12,
+          "fill": "cyan",
+          "radius": 3,
+          "visible_start_percent": 85,
+          "visible_end_percent": 100
+        },
+        {
+          "kind": "circle",
+          "cx": 981,
+          "cy": 320,
+          "r": 5,
+          "fill": "yellow",
+          "visible_start_percent": 85,
+          "visible_end_percent": 100
+        },
+        {
+          "kind": "rect",
+          "x": 1008,
+          "y": 350,
+          "width": 9,
+          "height": 10,
+          "fill": "yellow",
+          "radius": 3,
+          "visible_start_percent": 85,
+          "visible_end_percent": 100
+        },
+        {
+          "kind": "text",
+          "x": 98,
+          "y": 514,
+          "value": "wall_ahead() → False",
+          "font_size": 26,
+          "fill": "green",
+          "visible_start_percent": 15,
+          "visible_end_percent": 100
+        },
+        {
+          "kind": "text",
+          "x": 755,
+          "y": 530,
+          "value": "WOLNA DROGA  /  ruch",
+          "font_size": 20,
+          "fill": "green",
+          "visible_start_percent": 50,
+          "visible_end_percent": 100
+        }
+      ]
+    },
+    {
+      "duration": 12,
+      "background": "ink",
+      "voice": "pl-PL-MarekNeural",
+      "fallback_voice": "pl",
+      "voice_rate": "-5%",
+      "narration": "Spróbuj przewidzieć wynik. Ile razy robot wykona move, jeśli w range wpiszemy dwa? Dwa razy. Właśnie nauczyłeś robota powtarzać instrukcje i podejmować proste decyzje.",
+      "elements": [
+        {
+          "kind": "rect",
+          "x": 0,
+          "y": 0,
+          "width": 1280,
+          "height": 8,
+          "fill": "cyan",
+          "radius": 0
+        },
+        {
+          "kind": "text",
+          "x": 58,
+          "y": 54,
+          "value": "PYTHON  /  06",
+          "font_size": 21,
+          "fill": "cyan"
+        },
+        {
+          "kind": "text",
+          "x": 58,
+          "y": 112,
+          "value": "Sprawdź się",
+          "font_size": 48,
+          "fill": "white",
+          "weight": "bold"
+        },
+        {
+          "kind": "text",
+          "x": 60,
+          "y": 151,
+          "value": "Ile pól przejedzie robot?",
+          "font_size": 24,
+          "fill": "muted"
+        },
+        {
+          "kind": "rect",
+          "x": 58,
+          "y": 170,
+          "width": 640,
+          "height": 385,
+          "fill": "panel",
+          "radius": 22
+        },
+        {
+          "kind": "rect",
+          "x": 76,
+          "y": 188,
+          "width": 604,
+          "height": 47,
+          "fill": "navy",
+          "radius": 10
+        },
+        {
+          "kind": "circle",
+          "cx": 96,
+          "cy": 211,
+          "r": 6,
+          "fill": "red"
+        },
+        {
+          "kind": "circle",
+          "cx": 116,
+          "cy": 211,
+          "r": 6,
+          "fill": "yellow"
+        },
+        {
+          "kind": "circle",
+          "cx": 136,
+          "cy": 211,
+          "r": 6,
+          "fill": "green"
+        },
+        {
+          "kind": "text",
+          "x": 162,
+          "y": 219,
+          "value": "robot.py",
+          "font_size": 22,
+          "fill": "ice"
+        },
+        {
+          "kind": "rect",
+          "x": 58,
+          "y": 574,
+          "width": 1162,
+          "height": 98,
+          "fill": "navy",
+          "radius": 18
+        },
+        {
+          "kind": "text",
+          "x": 80,
+          "y": 607,
+          "value": "ZAPAMIĘTAJ",
+          "font_size": 18,
+          "fill": "cyan"
+        },
+        {
+          "kind": "text",
+          "x": 80,
+          "y": 646,
+          "value": "Pętle powtarzają instrukcje, a warunki wybierają działanie.",
+          "font_size": 27,
+          "fill": "white"
+        },
+        {
+          "kind": "rect",
+          "x": 80,
+          "y": 249,
+          "width": 596,
+          "height": 49,
+          "fill": "slate",
+          "radius": 7,
+          "visible_start_percent": 0,
+          "visible_end_percent": 21
+        },
+        {
+          "kind": "rect",
+          "x": 80,
+          "y": 249,
+          "width": 5,
+          "height": 49,
+          "fill": "cyan",
+          "radius": 2,
+          "visible_start_percent": 0,
+          "visible_end_percent": 21
+        },
+        {
+          "kind": "rect",
+          "x": 80,
+          "y": 303,
+          "width": 596,
+          "height": 49,
+          "fill": "slate",
+          "radius": 7,
+          "visible_start_percent": 22,
+          "visible_end_percent": 50
+        },
+        {
+          "kind": "rect",
+          "x": 80,
+          "y": 303,
+          "width": 5,
+          "height": 49,
+          "fill": "cyan",
+          "radius": 2,
+          "visible_start_percent": 22,
+          "visible_end_percent": 50
+        },
+        {
+          "kind": "rect",
+          "x": 80,
+          "y": 303,
+          "width": 596,
+          "height": 49,
+          "fill": "slate",
+          "radius": 7,
+          "visible_start_percent": 55,
+          "visible_end_percent": 83
+        },
+        {
+          "kind": "rect",
+          "x": 80,
+          "y": 303,
+          "width": 5,
+          "height": 49,
+          "fill": "cyan",
+          "radius": 2,
+          "visible_start_percent": 55,
+          "visible_end_percent": 83
+        },
+        {
+          "kind": "text",
+          "x": 96,
+          "y": 282,
+          "value": "1",
+          "font_size": 22,
+          "fill": "muted"
+        },
+        {
+          "kind": "text",
+          "x": 146,
+          "y": 282,
+          "value": "for i in range(2):",
+          "font_size": 30,
+          "fill": "purple"
+        },
+        {
+          "kind": "text",
+          "x": 96,
+          "y": 336,
+          "value": "2",
+          "font_size": 22,
+          "fill": "muted"
+        },
+        {
+          "kind": "text",
+          "x": 184,
+          "y": 336,
+          "value": "move()",
+          "font_size": 30,
+          "fill": "ice"
+        },
+        {
+          "kind": "rect",
+          "x": 730,
+          "y": 170,
+          "width": 490,
+          "height": 385,
+          "fill": "panel",
+          "radius": 22
+        },
+        {
+          "kind": "text",
+          "x": 756,
+          "y": 205,
+          "value": "PLANSZA ROBOTA",
+          "font_size": 21,
+          "fill": "muted"
+        },
+        {
+          "kind": "rect",
+          "x": 756,
+          "y": 220,
+          "width": 86,
+          "height": 86,
+          "fill": "navy",
+          "radius": 8
+        },
+        {
+          "kind": "circle",
+          "cx": 799,
+          "cy": 263,
+          "r": 2,
+          "fill": "slate"
+        },
+        {
+          "kind": "rect",
+          "x": 846,
+          "y": 220,
+          "width": 86,
+          "height": 86,
+          "fill": "navy",
+          "radius": 8
+        },
+        {
+          "kind": "circle",
+          "cx": 889,
+          "cy": 263,
+          "r": 2,
+          "fill": "slate"
+        },
+        {
+          "kind": "rect",
+          "x": 936,
+          "y": 220,
+          "width": 86,
+          "height": 86,
+          "fill": "navy",
+          "radius": 8
+        },
+        {
+          "kind": "circle",
+          "cx": 979,
+          "cy": 263,
+          "r": 2,
+          "fill": "slate"
+        },
+        {
+          "kind": "rect",
+          "x": 1026,
+          "y": 220,
+          "width": 86,
+          "height": 86,
+          "fill": "navy",
+          "radius": 8
+        },
+        {
+          "kind": "circle",
+          "cx": 1069,
+          "cy": 263,
+          "r": 2,
+          "fill": "slate"
+        },
+        {
+          "kind": "rect",
+          "x": 1116,
+          "y": 220,
+          "width": 86,
+          "height": 86,
+          "fill": "navy",
+          "radius": 8
+        },
+        {
+          "kind": "circle",
+          "cx": 1159,
+          "cy": 263,
+          "r": 2,
+          "fill": "slate"
+        },
+        {
+          "kind": "rect",
+          "x": 756,
+          "y": 310,
+          "width": 86,
+          "height": 86,
+          "fill": "navy",
+          "radius": 8
+        },
+        {
+          "kind": "circle",
+          "cx": 799,
+          "cy": 353,
+          "r": 2,
+          "fill": "slate"
+        },
+        {
+          "kind": "rect",
+          "x": 846,
+          "y": 310,
+          "width": 86,
+          "height": 86,
+          "fill": "navy",
+          "radius": 8
+        },
+        {
+          "kind": "circle",
+          "cx": 889,
+          "cy": 353,
+          "r": 2,
+          "fill": "slate"
+        },
+        {
+          "kind": "rect",
+          "x": 936,
+          "y": 310,
+          "width": 86,
+          "height": 86,
+          "fill": "navy",
+          "radius": 8
+        },
+        {
+          "kind": "circle",
+          "cx": 979,
+          "cy": 353,
+          "r": 2,
+          "fill": "slate"
+        },
+        {
+          "kind": "rect",
+          "x": 1026,
+          "y": 310,
+          "width": 86,
+          "height": 86,
+          "fill": "navy",
+          "radius": 8
+        },
+        {
+          "kind": "circle",
+          "cx": 1069,
+          "cy": 353,
+          "r": 2,
+          "fill": "slate"
+        },
+        {
+          "kind": "rect",
+          "x": 1116,
+          "y": 310,
+          "width": 86,
+          "height": 86,
+          "fill": "navy",
+          "radius": 8
+        },
+        {
+          "kind": "circle",
+          "cx": 1159,
+          "cy": 353,
+          "r": 2,
+          "fill": "slate"
+        },
+        {
+          "kind": "rect",
+          "x": 756,
+          "y": 400,
+          "width": 86,
+          "height": 86,
+          "fill": "navy",
+          "radius": 8
+        },
+        {
+          "kind": "circle",
+          "cx": 799,
+          "cy": 443,
+          "r": 2,
+          "fill": "slate"
+        },
+        {
+          "kind": "rect",
+          "x": 846,
+          "y": 400,
+          "width": 86,
+          "height": 86,
+          "fill": "navy",
+          "radius": 8
+        },
+        {
+          "kind": "circle",
+          "cx": 889,
+          "cy": 443,
+          "r": 2,
+          "fill": "slate"
+        },
+        {
+          "kind": "rect",
+          "x": 936,
+          "y": 400,
+          "width": 86,
+          "height": 86,
+          "fill": "navy",
+          "radius": 8
+        },
+        {
+          "kind": "circle",
+          "cx": 979,
+          "cy": 443,
+          "r": 2,
+          "fill": "slate"
+        },
+        {
+          "kind": "rect",
+          "x": 1026,
+          "y": 400,
+          "width": 86,
+          "height": 86,
+          "fill": "navy",
+          "radius": 8
+        },
+        {
+          "kind": "circle",
+          "cx": 1069,
+          "cy": 443,
+          "r": 2,
+          "fill": "slate"
+        },
+        {
+          "kind": "rect",
+          "x": 1116,
+          "y": 400,
+          "width": 86,
+          "height": 86,
+          "fill": "navy",
+          "radius": 8
+        },
+        {
+          "kind": "circle",
+          "cx": 1159,
+          "cy": 443,
+          "r": 2,
+          "fill": "slate"
+        },
+        {
+          "kind": "circle",
+          "cx": 981,
+          "cy": 355,
+          "r": 30,
+          "fill": "navy"
+        },
+        {
+          "kind": "line",
+          "x1": 967,
+          "y1": 378,
+          "x2": 967,
+          "y2": 330,
+          "stroke": "yellow",
+          "stroke_width": 4
+        },
+        {
+          "kind": "rect",
+          "x": 971,
+          "y": 330,
+          "width": 35,
+          "height": 22,
+          "fill": "yellow",
+          "radius": 3
+        },
+        {
+          "kind": "line",
+          "x1": 956,
+          "y1": 379,
+          "x2": 985,
+          "y2": 379,
+          "stroke": "yellow",
+          "stroke_width": 4
+        },
+        {
+          "kind": "rect",
+          "x": 774,
+          "y": 331,
+          "width": 54,
+          "height": 49,
+          "fill": "cyan",
+          "radius": 12,
+          "visible_start_percent": 0,
+          "visible_end_percent": 21
+        },
+        {
+          "kind": "rect",
+          "x": 780,
+          "y": 341,
+          "width": 42,
+          "height": 27,
+          "fill": "ink",
+          "radius": 8,
+          "visible_start_percent": 0,
+          "visible_end_percent": 21
+        },
+        {
+          "kind": "circle",
+          "cx": 792,
+          "cy": 354,
+          "r": 4,
+          "fill": "ice",
+          "visible_start_percent": 0,
+          "visible_end_percent": 21
+        },
+        {
+          "kind": "circle",
+          "cx": 810,
+          "cy": 354,
+          "r": 4,
+          "fill": "ice",
+          "visible_start_percent": 0,
+          "visible_end_percent": 21
+        },
+        {
+          "kind": "rect",
+          "x": 789,
+          "y": 373,
+          "width": 24,
+          "height": 7,
+          "fill": "blue",
+          "radius": 3,
+          "visible_start_percent": 0,
+          "visible_end_percent": 21
+        },
+        {
+          "kind": "rect",
+          "x": 798,
+          "y": 321,
+          "width": 6,
+          "height": 12,
+          "fill": "cyan",
+          "radius": 3,
+          "visible_start_percent": 0,
+          "visible_end_percent": 21
+        },
+        {
+          "kind": "circle",
+          "cx": 801,
+          "cy": 320,
+          "r": 5,
+          "fill": "yellow",
+          "visible_start_percent": 0,
+          "visible_end_percent": 21
+        },
+        {
+          "kind": "rect",
+          "x": 828,
+          "y": 350,
+          "width": 9,
+          "height": 10,
+          "fill": "yellow",
+          "radius": 3,
+          "visible_start_percent": 0,
+          "visible_end_percent": 21
+        },
+        {
+          "kind": "rect",
+          "x": 864,
+          "y": 331,
+          "width": 54,
+          "height": 49,
+          "fill": "cyan",
+          "radius": 12,
+          "visible_start_percent": 22,
+          "visible_end_percent": 50,
+          "from": {
+            "x": 774,
+            "y": 331
+          },
+          "start_percent": 22,
+          "end_percent": 50,
+          "ease": "smooth"
+        },
+        {
+          "kind": "rect",
+          "x": 870,
+          "y": 341,
+          "width": 42,
+          "height": 27,
+          "fill": "ink",
+          "radius": 8,
+          "visible_start_percent": 22,
+          "visible_end_percent": 50,
+          "from": {
+            "x": 780,
+            "y": 341
+          },
+          "start_percent": 22,
+          "end_percent": 50,
+          "ease": "smooth"
+        },
+        {
+          "kind": "circle",
+          "cx": 882,
+          "cy": 354,
+          "r": 4,
+          "fill": "ice",
+          "visible_start_percent": 22,
+          "visible_end_percent": 50,
+          "from": {
+            "cx": 792,
+            "cy": 354
+          },
+          "start_percent": 22,
+          "end_percent": 50,
+          "ease": "smooth"
+        },
+        {
+          "kind": "circle",
+          "cx": 900,
+          "cy": 354,
+          "r": 4,
+          "fill": "ice",
+          "visible_start_percent": 22,
+          "visible_end_percent": 50,
+          "from": {
+            "cx": 810,
+            "cy": 354
+          },
+          "start_percent": 22,
+          "end_percent": 50,
+          "ease": "smooth"
+        },
+        {
+          "kind": "rect",
+          "x": 879,
+          "y": 373,
+          "width": 24,
+          "height": 7,
+          "fill": "blue",
+          "radius": 3,
+          "visible_start_percent": 22,
+          "visible_end_percent": 50,
+          "from": {
+            "x": 789,
+            "y": 373
+          },
+          "start_percent": 22,
+          "end_percent": 50,
+          "ease": "smooth"
+        },
+        {
+          "kind": "rect",
+          "x": 888,
+          "y": 321,
+          "width": 6,
+          "height": 12,
+          "fill": "cyan",
+          "radius": 3,
+          "visible_start_percent": 22,
+          "visible_end_percent": 50,
+          "from": {
+            "x": 798,
+            "y": 321
+          },
+          "start_percent": 22,
+          "end_percent": 50,
+          "ease": "smooth"
+        },
+        {
+          "kind": "circle",
+          "cx": 891,
+          "cy": 320,
+          "r": 5,
+          "fill": "yellow",
+          "visible_start_percent": 22,
+          "visible_end_percent": 50,
+          "from": {
+            "cx": 801,
+            "cy": 320
+          },
+          "start_percent": 22,
+          "end_percent": 50,
+          "ease": "smooth"
+        },
+        {
+          "kind": "rect",
+          "x": 918,
+          "y": 350,
+          "width": 9,
+          "height": 10,
+          "fill": "yellow",
+          "radius": 3,
+          "visible_start_percent": 22,
+          "visible_end_percent": 50,
+          "from": {
+            "x": 828,
+            "y": 350
+          },
+          "start_percent": 22,
+          "end_percent": 50,
+          "ease": "smooth"
+        },
+        {
+          "kind": "rect",
+          "x": 864,
+          "y": 331,
+          "width": 54,
+          "height": 49,
+          "fill": "cyan",
+          "radius": 12,
+          "visible_start_percent": 51,
+          "visible_end_percent": 54
+        },
+        {
+          "kind": "rect",
+          "x": 870,
+          "y": 341,
+          "width": 42,
+          "height": 27,
+          "fill": "ink",
+          "radius": 8,
+          "visible_start_percent": 51,
+          "visible_end_percent": 54
+        },
+        {
+          "kind": "circle",
+          "cx": 882,
+          "cy": 354,
+          "r": 4,
+          "fill": "ice",
+          "visible_start_percent": 51,
+          "visible_end_percent": 54
+        },
+        {
+          "kind": "circle",
+          "cx": 900,
+          "cy": 354,
+          "r": 4,
+          "fill": "ice",
+          "visible_start_percent": 51,
+          "visible_end_percent": 54
+        },
+        {
+          "kind": "rect",
+          "x": 879,
+          "y": 373,
+          "width": 24,
+          "height": 7,
+          "fill": "blue",
+          "radius": 3,
+          "visible_start_percent": 51,
+          "visible_end_percent": 54
+        },
+        {
+          "kind": "rect",
+          "x": 888,
+          "y": 321,
+          "width": 6,
+          "height": 12,
+          "fill": "cyan",
+          "radius": 3,
+          "visible_start_percent": 51,
+          "visible_end_percent": 54
+        },
+        {
+          "kind": "circle",
+          "cx": 891,
+          "cy": 320,
+          "r": 5,
+          "fill": "yellow",
+          "visible_start_percent": 51,
+          "visible_end_percent": 54
+        },
+        {
+          "kind": "rect",
+          "x": 918,
+          "y": 350,
+          "width": 9,
+          "height": 10,
+          "fill": "yellow",
+          "radius": 3,
+          "visible_start_percent": 51,
+          "visible_end_percent": 54
+        },
+        {
+          "kind": "rect",
+          "x": 954,
+          "y": 331,
+          "width": 54,
+          "height": 49,
+          "fill": "cyan",
+          "radius": 12,
+          "visible_start_percent": 55,
+          "visible_end_percent": 83,
+          "from": {
+            "x": 864,
+            "y": 331
+          },
+          "start_percent": 55,
+          "end_percent": 83,
+          "ease": "smooth"
+        },
+        {
+          "kind": "rect",
+          "x": 960,
+          "y": 341,
+          "width": 42,
+          "height": 27,
+          "fill": "ink",
+          "radius": 8,
+          "visible_start_percent": 55,
+          "visible_end_percent": 83,
+          "from": {
+            "x": 870,
+            "y": 341
+          },
+          "start_percent": 55,
+          "end_percent": 83,
+          "ease": "smooth"
+        },
+        {
+          "kind": "circle",
+          "cx": 972,
+          "cy": 354,
+          "r": 4,
+          "fill": "ice",
+          "visible_start_percent": 55,
+          "visible_end_percent": 83,
+          "from": {
+            "cx": 882,
+            "cy": 354
+          },
+          "start_percent": 55,
+          "end_percent": 83,
+          "ease": "smooth"
+        },
+        {
+          "kind": "circle",
+          "cx": 990,
+          "cy": 354,
+          "r": 4,
+          "fill": "ice",
+          "visible_start_percent": 55,
+          "visible_end_percent": 83,
+          "from": {
+            "cx": 900,
+            "cy": 354
+          },
+          "start_percent": 55,
+          "end_percent": 83,
+          "ease": "smooth"
+        },
+        {
+          "kind": "rect",
+          "x": 969,
+          "y": 373,
+          "width": 24,
+          "height": 7,
+          "fill": "blue",
+          "radius": 3,
+          "visible_start_percent": 55,
+          "visible_end_percent": 83,
+          "from": {
+            "x": 879,
+            "y": 373
+          },
+          "start_percent": 55,
+          "end_percent": 83,
+          "ease": "smooth"
+        },
+        {
+          "kind": "rect",
+          "x": 978,
+          "y": 321,
+          "width": 6,
+          "height": 12,
+          "fill": "cyan",
+          "radius": 3,
+          "visible_start_percent": 55,
+          "visible_end_percent": 83,
+          "from": {
+            "x": 888,
+            "y": 321
+          },
+          "start_percent": 55,
+          "end_percent": 83,
+          "ease": "smooth"
+        },
+        {
+          "kind": "circle",
+          "cx": 981,
+          "cy": 320,
+          "r": 5,
+          "fill": "yellow",
+          "visible_start_percent": 55,
+          "visible_end_percent": 83,
+          "from": {
+            "cx": 891,
+            "cy": 320
+          },
+          "start_percent": 55,
+          "end_percent": 83,
+          "ease": "smooth"
+        },
+        {
+          "kind": "rect",
+          "x": 1008,
+          "y": 350,
+          "width": 9,
+          "height": 10,
+          "fill": "yellow",
+          "radius": 3,
+          "visible_start_percent": 55,
+          "visible_end_percent": 83,
+          "from": {
+            "x": 918,
+            "y": 350
+          },
+          "start_percent": 55,
+          "end_percent": 83,
+          "ease": "smooth"
+        },
+        {
+          "kind": "rect",
+          "x": 954,
+          "y": 331,
+          "width": 54,
+          "height": 49,
+          "fill": "cyan",
+          "radius": 12,
+          "visible_start_percent": 84,
+          "visible_end_percent": 100
+        },
+        {
+          "kind": "rect",
+          "x": 960,
+          "y": 341,
+          "width": 42,
+          "height": 27,
+          "fill": "ink",
+          "radius": 8,
+          "visible_start_percent": 84,
+          "visible_end_percent": 100
+        },
+        {
+          "kind": "circle",
+          "cx": 972,
+          "cy": 354,
+          "r": 4,
+          "fill": "ice",
+          "visible_start_percent": 84,
+          "visible_end_percent": 100
+        },
+        {
+          "kind": "circle",
+          "cx": 990,
+          "cy": 354,
+          "r": 4,
+          "fill": "ice",
+          "visible_start_percent": 84,
+          "visible_end_percent": 100
+        },
+        {
+          "kind": "rect",
+          "x": 969,
+          "y": 373,
+          "width": 24,
+          "height": 7,
+          "fill": "blue",
+          "radius": 3,
+          "visible_start_percent": 84,
+          "visible_end_percent": 100
+        },
+        {
+          "kind": "rect",
+          "x": 978,
+          "y": 321,
+          "width": 6,
+          "height": 12,
+          "fill": "cyan",
+          "radius": 3,
+          "visible_start_percent": 84,
+          "visible_end_percent": 100
+        },
+        {
+          "kind": "circle",
+          "cx": 981,
+          "cy": 320,
+          "r": 5,
+          "fill": "yellow",
+          "visible_start_percent": 84,
+          "visible_end_percent": 100
+        },
+        {
+          "kind": "rect",
+          "x": 1008,
+          "y": 350,
+          "width": 9,
+          "height": 10,
+          "fill": "yellow",
+          "radius": 3,
+          "visible_start_percent": 84,
+          "visible_end_percent": 100
+        },
+        {
+          "kind": "text",
+          "x": 98,
+          "y": 476,
+          "value": "Pomyśl, zanim uruchomisz kod.",
+          "font_size": 25,
+          "fill": "muted",
+          "visible_start_percent": 0,
+          "visible_end_percent": 21
+        },
+        {
+          "kind": "text",
+          "x": 98,
+          "y": 476,
+          "value": "Odpowiedź: 2 pola",
+          "font_size": 29,
+          "fill": "green",
+          "visible_start_percent": 84,
+          "visible_end_percent": 100
+        }
+      ]
+    }
+  ]
+}
