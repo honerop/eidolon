@@ -125,6 +125,7 @@ svg_bg meta = if scene_has_media field meta "scene" "" j4 "<rect width=\"100%\" 
 svg_at meta = j6 "<svg xmlns=\"http://www.w3.org/2000/svg\"" nat "width" iv meta "width" 1280 nat "height" iv meta "height" 720 ">" "<defs><marker id=\"ain-arrow\" markerWidth=\"10\" markerHeight=\"10\" refX=\"9\" refY=\"3\" orient=\"auto\"><path d=\"M0,0 L0,6 L9,3 Z\" fill=\"#48dff0\"/></marker></defs>" j3 svg_bg meta scene_svg meta "</svg>"
 write_frame meta = fswrite svgfile iv meta "index" 0 svg_at meta
 raster_frame meta = ok system_process_run environ "EIDOLON_RSVG" a4 "--output" pngfile iv meta "index" 0 svgfile iv meta "index" 0 "--keep-aspect-ratio"
+raster_batch count = ok system_process_run environ "EIDOLON_PYTHON" a3 environ "EIDOLON_RASTER_SOURCE" environ "EIDOLON_WORK" str count
 ff_video_args fps = ap ap ap ap ap ap ap ap ap ap ap ap ap ap ap ap a1 "-y" "-hide_banner" "-loglevel" "error" "-framerate" str video_fps _ "-i" workpath "frame-%06d.png" "-c:v" "libx264" "-pix_fmt" "yuv420p" "-crf" "17" "-movflags" "+faststart" workpath "silent.mp4"
 seconds_ms ms = j3 str / ms 1000 "." pad3 % ms 1000
 audio_indexed state = get field state "timeline" iv state "i" 0
@@ -175,8 +176,9 @@ has_media = asbool fold "seen_media" boxbool false timeline
 print "eidolon: rendering scene footage and image backgrounds"
 if has_media ok system_process_run environ "EIDOLON_FFMPEG" media_base_args total_frames _
 if has_media each "media_render" timeline _
-print "eidolon: rasterizing SVG with librsvg"
-each "raster_frame" field frame_state "frames"
+print "eidolon: rasterizing SVG with librsvg (parallel batch when available)"
+if == environ "EIDOLON_RASTER_SOURCE" "" each "raster_frame" field frame_state "frames" _
+if == environ "EIDOLON_RASTER_SOURCE" "" _ raster_batch total_frames
 print "eidolon: encoding H.264 MP4"
 ok system_process_run environ "EIDOLON_FFMPEG" if has_media mixed_output fps ff_video_args fps
 length_ms = / * total_frames 1000 fps
