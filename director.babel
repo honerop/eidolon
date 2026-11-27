@@ -170,8 +170,14 @@ assert > total_frames 0
 assert <= total_frames 18000
 assert asbool field fsmkdir environ "EIDOLON_WORK" "ok"
 print concat "eidolon: preparing vector frames: " str total_frames
-frame_state = iterate "frame_step" total_frames put put put put put put record _ "timeline" timeline "frames" array _ "i" boxint 0 "width" boxint iv project "width" 1280 "height" boxint iv project "height" 720 "fps" boxint fps
-each "write_frame" field frame_state "frames"
+legacy_vectors = == environ "EIDOLON_VECTOR_SOURCE" ""
+frame_state = if legacy_vectors iterate "frame_step" total_frames put put put put put put record _ "timeline" timeline "frames" array _ "i" boxint 0 "width" boxint iv project "width" 1280 "height" boxint iv project "height" 720 "fps" boxint fps record _
+if legacy_vectors each "write_frame" field frame_state "frames" _
+if legacy_vectors _ fswrite workpath "vector-timeline.json" encode put put put record _ "width" boxint width "height" boxint height "scenes" timeline
+vector_result = if legacy_vectors record _ system_process_run environ "EIDOLON_PYTHON" a3 environ "EIDOLON_VECTOR_SOURCE" workpath "vector-timeline.json" environ "EIDOLON_WORK"
+if legacy_vectors _ print astext field field vector_result "value" "stdout"
+if legacy_vectors _ print astext field field vector_result "value" "stderr"
+if legacy_vectors _ ok vector_result
 has_media = asbool fold "seen_media" boxbool false timeline
 print "eidolon: rendering scene footage and image backgrounds"
 if has_media ok system_process_run environ "EIDOLON_FFMPEG" media_base_args total_frames _
