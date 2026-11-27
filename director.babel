@@ -177,7 +177,10 @@ if has_media ok system_process_run environ "EIDOLON_FFMPEG" media_base_args tota
 if has_media each "media_render" timeline _
 print "eidolon: rasterizing SVG with librsvg"
 if == environ "EIDOLON_RASTER_SOURCE" "" each "raster_frame" field frame_state "frames" _
-if != environ "EIDOLON_RASTER_SOURCE" "" ok system_process_run environ "EIDOLON_PYTHON" a3 environ "EIDOLON_RASTER_SOURCE" environ "EIDOLON_WORK" str total_frames _
+raster_result = if == environ "EIDOLON_RASTER_SOURCE" "" record _ system_process_run environ "EIDOLON_PYTHON" a3 environ "EIDOLON_RASTER_SOURCE" environ "EIDOLON_WORK" str total_frames
+if == environ "EIDOLON_RASTER_SOURCE" "" _ print astext field field raster_result "value" "stdout"
+if == environ "EIDOLON_RASTER_SOURCE" "" _ print astext field field raster_result "value" "stderr"
+if == environ "EIDOLON_RASTER_SOURCE" "" _ ok raster_result
 print "eidolon: encoding H.264 MP4"
 ok system_process_run environ "EIDOLON_FFMPEG" if has_media mixed_output fps ff_video_args fps
 length_ms = / * total_frames 1000 fps
