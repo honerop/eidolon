@@ -11,8 +11,8 @@ import wave
 
 RATE = 24000
 TAU = math.tau
-PRESETS = {"cinematic", "pulse", "ambient"}
-KINDS = {"impact", "riser", "kick", "snare", "hat", "bass", "whoosh"}
+PRESETS = {"cinematic", "pulse", "ambient", "rave", "hardstyle", "phonk"}
+KINDS = {"impact", "riser", "kick", "snare", "hat", "bass", "whoosh", "lead", "crash", "clap"}
 
 
 class AudioError(Exception):
@@ -40,6 +40,15 @@ def validate(spec, default_duration=None):
     duration = number(spec.get("duration", default_duration), "duration", 0.1, 180)
     for field in ("bass", "drums", "pad"):
         number(spec.get(field, 0.7), field, 0, 1)
+    engine = spec.get("engine", "v2")
+    if engine not in ("v2", "legacy"):
+        raise AudioError("engine must be v2 or legacy")
+    if engine == "legacy" and preset not in ("cinematic", "pulse", "ambient"):
+        raise AudioError("legacy engine supports cinematic, pulse and ambient")
+    for field, default in (("drive", .65), ("lead", .7), ("width", .8), ("ducking", .65), ("swing", 0)):
+        number(spec.get(field, default), field, 0, 1)
+    if "drop_beat" in spec:
+        number(spec["drop_beat"], "drop_beat", 0, duration * bpm / 60)
     events = spec.get("events", [])
     if not isinstance(events, list) or len(events) > 200:
         raise AudioError("events must be an array of at most 200 sounds")
@@ -68,7 +77,7 @@ def timeline_duration(project):
     return frames / fps
 
 
-def synthesize(spec, output, default_duration=None):
+def synthesize_legacy(spec, output, default_duration=None):
     preset, bpm, seed, duration = validate(spec, default_duration)
     n = round(duration * RATE)
     samples = array("f", [0.0]) * n
@@ -153,6 +162,188 @@ def synthesize(spec, output, default_duration=None):
         w.writeframes(pcm.tobytes())
     return {"path":str(output),"duration":n/RATE,"bpm":bpm,"sample_rate":RATE,
             "beats":[round(i*beat,6) for i in range(beats)]}
+
+
+
+def synthesize_v2(spec, output, default_duration=None):
+    """48 kHz stereo subtractive/FM synthesizer, sequencer and bus mixer."""
+    import numpy as np
+    preset, bpm, seed, duration = validate(spec, default_duration)
+    rate = 48000
+    n = round(duration * rate)
+    beat = 60 / bpm
+    beats = math.ceil(duration / beat)
+    rng = np.random.default_rng(seed % (2**64))
+    rhythm = np.zeros((n, 2), dtype=np.float32)
+    harmony = np.zeros_like(rhythm)
+    duck = np.ones(n, dtype=np.float32)
+    drive = spec.get("drive", .65)
+    lead = spec.get("lead", .7)
+    width = spec.get("width", .8)
+    swing = spec.get("swing", 0)
+    bass = spec.get("bass", .7)
+    drums = spec.get("drums", .7)
+    pad = spec.get("pad", .7)
+    drop = spec.get("drop_beat", 4 if beats >= 12 and preset != "ambient" else 0)
+    sine = np.sin
+    exp = np.exp
+
+    def oscillator(frequency, t, brightness=1):
+        phase = TAU * frequency * t
+        # Finite harmonics avoid most aliasing of naive saw oscillators.
+        max_h = max(1, min(8, int(rate*.45/max(frequency, 1))))
+        result = sine(phase)
+        for h in range(2, max_h+1):
+            result += sine(h*phase) * brightness**(h-1)/h
+        return result * .65
+
+    def add(kind, at, length, gain, frequency=55, pan=0):
+        start = round(at * rate)
+        size = min(round(length * rate), n-start)
+        if size <= 0 or gain <= 0:
+            return
+        t = np.arange(size,dtype=np.float32)/rate
+        u = t/length
+        attack = np.minimum(1,t/.003)
+        release = np.clip((length-t)/.018,0,1)
+        is_music = kind in ("bass","lead","pad")
+        if kind == "kick":
+            phase = TAU*(43*t+140*(1-exp(-46*t))/46)
+            raw = sine(phase)*exp(-4.6*t)
+            if preset in ("hardstyle","rave"):
+                raw = np.tanh(raw*(2.5+8*drive))
+                raw *= exp(-2.8*t)
+            click = rng.uniform(-1,1,size).astype(np.float32)*exp(-145*t)*.16
+            signal = raw+click
+            if spec.get("ducking",.65) > 0:
+                curve = 1-spec.get("ducking",.65)*exp(-t/max(.055,beat*.36))
+                duck[start:start+size] = np.minimum(duck[start:start+size],curve)
+        elif kind in ("snare","clap","hat","crash"):
+            noise = rng.uniform(-1,1,size).astype(np.float32)
+            high = np.diff(noise,prepend=0).astype(np.float32)*.65
+            if kind == "snare":
+                signal = (high*.65+sine(TAU*(185*t-35*t*t))*.35)*exp(-12*t)
+            elif kind == "clap":
+                bursts = sum(exp(-np.maximum(0,t-offset)*30)*(t>=offset) for offset in (0,.013,.028))
+                signal = high*bursts*.4*exp(-5*t)
+            else:
+                metal = sum(sine(TAU*f*t) for f in (3113,4783,6577,8029))*.12
+                signal = (high*.6+metal)*exp(-(42 if kind=="hat" else 3.2)*t)
+        elif kind == "bass":
+            raw = oscillator(frequency,t,.8)+sine(TAU*frequency*t)*.9
+            signal = np.tanh(raw*(1+6*drive))*.78*exp(-.9*t)
+            if preset == "hardstyle":
+                signal *= .8+.2*sine(TAU*9*t)
+        elif kind == "lead":
+            if preset == "phonk":
+                phase = TAU*frequency*t
+                signal = sine(phase+2.6*sine(phase*1.48)*exp(-12*t))*exp(-5*t)
+                signal += .28*sine(phase*2.7)*exp(-9*t)
+            else:
+                signal = (oscillator(frequency,t,.74)+.55*oscillator(frequency*1.006,t,.65)+.55*oscillator(frequency*.994,t,.65))/2
+                signal = np.tanh(signal*(1.4+drive*2))*exp(-1.6*t)
+            attack = np.minimum(1,t/.012)
+        elif kind == "pad":
+            signal = (oscillator(frequency,t,.35)+.5*oscillator(frequency*1.004,t,.45)+.5*oscillator(frequency*.996,t,.45))*.45
+            attack = np.minimum(1,t/.15)
+            release = np.clip((length-t)/.22,0,1)
+        elif kind == "impact":
+            signal = (sine(TAU*(30*t+65*(1-exp(-8*t))/8))*.78+rng.uniform(-1,1,size)*.22)*exp(-3.2*t)
+            signal = np.tanh(signal*(1+drive*3))
+        else:
+            noise = rng.uniform(-1,1,size).astype(np.float32)
+            high = np.diff(noise,prepend=0).astype(np.float32)*.45
+            env = np.minimum(1,u)**1.8 if kind=="riser" else sine(np.pi*np.minimum(1,u))
+            signal = (high*.65+sine(TAU*(frequency*t+380*t*t/length))*.28)*env
+        signal = (signal*gain*attack*release).astype(np.float32)
+        pan = float(np.clip(pan*width,-1,1))
+        bus = harmony if is_music else rhythm
+        bus[start:start+size,0] += signal*math.sqrt((1-pan)/2)
+        bus[start:start+size,1] += signal*math.sqrt((1+pan)/2)
+
+    # A minor progression, with a different rhythm and voice for each preset.
+    roots = (55.,43.6535,65.4064,49.)
+    motif = (0,7,12,10,7,3,7,15,12,7,3,10,7,12,15,10)
+    for step in range(beats):
+        at = step*beat
+        root = roots[(step//4)%4]
+        bar_pos = step%4
+        active = step>=drop
+        final_fill = active and step%16==15
+        energy = 1 if active else .33
+        if preset != "ambient":
+            if (active and preset in ("pulse","rave","hardstyle")) or (preset=="phonk" and bar_pos in (0,2)) or bar_pos in (0,2):
+                add("kick",at,beat*.96,drums*.92*energy)
+            if bar_pos in (1,3):
+                add("clap" if preset in ("rave","hardstyle") else "snare",at,.25,drums*.57*energy)
+            if active:
+                for j in range(4 if final_fill or preset=="phonk" else 2):
+                    div = 4 if final_fill or preset=="phonk" else 2
+                    offset = (j+(swing*.3 if j%2 else 0))*beat/div
+                    add("hat",at+offset,.09,drums*(.16 if j%2 else .26),pan=(-.55 if j%2 else .55))
+                if preset in ("hardstyle","rave"):
+                    add("bass",at+beat*.48,beat*.49,bass*.75,root)
+                else:
+                    add("bass",at,beat*.85,bass*.72,root*(2 if bar_pos==3 else 1))
+                if final_fill:
+                    for j in (1,2,3):
+                        add("snare",at+j*beat/4,.12,drums*.33*j/3)
+            div = 4 if preset=="phonk" and active else 2
+            for j in range(div):
+                idx = (step*div+j)%len(motif)
+                frequency = root*(8 if preset=="phonk" else 4)*2**(motif[idx]/12)
+                if active or (bar_pos==0 and j==0):
+                    add("lead",at+j*beat/div,beat/div*.87,lead*.4*energy,frequency,pan=.35*(-1 if j%2 else 1))
+        if bar_pos==0:
+            for j, semitone in enumerate((0,3,7,12)):
+                add("pad",at,4*beat,pad*.14,root*2*2**(semitone/12),pan=(-.7,.7,-.35,.35)[j])
+        if active and step%8==0 and preset!="ambient":
+            add("impact",at,1.1,drums*.65)
+            add("crash",at,1.25,drums*.23,pan=.5)
+
+    if drop>0 and preset!="ambient":
+        add("riser",max(0,(drop-2)*beat),min(2,drop)*beat,drums*.65,120,pan=.25)
+        add("impact",drop*beat,1.2,drums*.9)
+        add("crash",drop*beat,1.4,drums*.42,pan=-.3)
+    for e in spec.get("events",[]):
+        add(e["kind"],e.get("at",0),e.get("duration",.5),e.get("gain",.7),e.get("frequency",55))
+
+    # Cross-channel tempo delays on synths, then kick-driven sidechain.
+    for delay,gain in ((beat*.75,.16),(beat*1.5,.075)):
+        shift = round(delay*rate)
+        if 0<shift<n:
+            harmony[shift:] += harmony[:-shift,::-1].copy()*gain*width
+    harmony *= duck[:,None]
+    rhythm += harmony
+    del harmony,duck
+    # Soft-clipping provides loudness while preserving transients.
+    np.multiply(rhythm,1.15+drive*1.7,out=rhythm)
+    np.tanh(rhythm,out=rhythm)
+    peak = float(np.max(np.abs(rhythm)))
+    if peak>0:
+        rhythm *= .94/peak
+    fade = min(round(rate*.02),n//2)
+    if fade:
+        ramp = np.linspace(0,1,fade,dtype=np.float32)
+        rhythm[:fade] *= ramp[:,None]
+        rhythm[-fade:] *= ramp[::-1,None]
+    pcm = (rhythm*32767).astype("<i2")
+    output = Path(output)
+    output.parent.mkdir(parents=True,exist_ok=True)
+    with wave.open(str(output),"wb") as w:
+        w.setnchannels(2)
+        w.setsampwidth(2)
+        w.setframerate(rate)
+        w.writeframes(pcm.tobytes())
+    return {"path":str(output),"duration":n/rate,"bpm":bpm,"sample_rate":rate,
+            "channels":2,"engine":"v2","drop_second":round(drop*beat,6),
+            "beats":[round(i*beat,6) for i in range(beats)]}
+
+
+def synthesize(spec, output, default_duration=None):
+    if isinstance(spec,dict) and spec.get("engine")=="legacy":
+        return synthesize_legacy(spec,output,default_duration)
+    return synthesize_v2(spec,output,default_duration)
 
 
 def main():

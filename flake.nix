@@ -58,7 +58,7 @@
         let
           pkgs = pkgsFor system;
           director = directorFor system;
-          python = pkgs.python3.withPackages (ps: [ ps.edge-tts ]);
+          python = pkgs.python3.withPackages (ps: [ ps.edge-tts ps.numpy ]);
           fonts = pkgs.makeFontsConf { fontDirectories = [ pkgs.dejavu_fonts ]; };
           tex = pkgs.texliveSmall.withPackages (ps: [ ps.standalone ps.preview ps.amsmath ps.amsfonts ps.xcolor ]);
         in pkgs.writeShellScriptBin "eidolon" ''
@@ -135,9 +135,9 @@
           app = appFor system;
         in {
           babel-director = director;
-          assets = pkgs.runCommand "eidolon-assets-tests" { nativeBuildInputs = [ pkgs.python3 pkgs.ffmpeg ]; } ''
+          assets = pkgs.runCommand "eidolon-assets-tests" { nativeBuildInputs = [ (pkgs.python3.withPackages (ps: [ ps.numpy ])) pkgs.ffmpeg ]; } ''
             cd ${./.}
-            ${pkgs.python3}/bin/python -m unittest discover -s tests -p 'test_*.py' -v
+            python -m unittest discover -s tests -p 'test_*.py' -v
             touch "$out"
           '';
           smoke = pkgs.runCommand "eidolon-smoke" { } ''
@@ -163,7 +163,7 @@
       devShells = eachSystem (system:
         let
           pkgs = pkgsFor system;
-          python = pkgs.python3.withPackages (ps: [ ps.edge-tts ]);
+          python = pkgs.python3.withPackages (ps: [ ps.edge-tts ps.numpy ]);
         in {
           default = pkgs.mkShell {
             packages = [
