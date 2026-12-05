@@ -22,6 +22,19 @@ def executable(name):
     return os.environ.get("EIDOLON_" + name.upper().replace("-", "_"), name)
 
 
+def log(message):
+    print("eidolon videos: " + message, file=sys.stderr, flush=True)
+
+
+def run_visible(args, timeout=300):
+    try:
+        p = subprocess.run(args, stdout=sys.stderr, stderr=None, timeout=timeout)
+    except (OSError, subprocess.TimeoutExpired) as exc:
+        raise VideoError(str(exc)) from exc
+    if p.returncode:
+        raise VideoError(f"{Path(args[0]).name} exited with status {p.returncode}")
+
+
 def run(args, timeout=300):
     try:
         p = subprocess.run(args, capture_output=True, text=True, timeout=timeout)
@@ -67,8 +80,13 @@ def yt_args():
 def search(query, limit=5):
     if not isinstance(query, str) or not query.strip() or not 1 <= limit <= 20:
         raise VideoError("search requires a nonempty query and limit 1..20")
+    cache = cache_root() / ("search-" + key([query, limit]) + ".json")
+    if cache.is_file():
+        log(f"Using cached search: {query}")
+        return json.loads(cache.read_text())
     if offline():
-        raise VideoError("Video search needs network access")
+        raise VideoError("Video search needs network access (query not cached)")
+    log(f"Searching YouTube: {query}")
     raw = run(yt_args() + ["--flat-playlist", "--dump-single-json",
                            "--", f"ytsearch{limit}:{query}"])
     entries = json.loads(raw).get("entries", [])
@@ -84,27 +102,41 @@ def search(query, limit=5):
                             "duration": item.get("duration"),
                             "creator": item.get("channel") or item.get("uploader"),
                             "license": item.get("license") or "unverified"})
+    cache.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.NamedTemporaryFile(mode="w", dir=cache.parent, delete=False) as handle:
+        json.dump(results, handle)
+        temp = handle.name
+    os.replace(temp, cache)
     return results
 
 
-def download(url):
+def download(url, section=None):
     if not allowed_url(url):
         raise VideoError("Expected an HTTPS YouTube or X video URL")
     root = cache_root()
     root.mkdir(parents=True, exist_ok=True)
-    folder = root / key(url)
+    folder = root / key(url if section is None else [url, section])
     video, metadata = folder / "video.mp4", folder / "source.json"
     if video.is_file() and metadata.is_file() and video.stat().st_size:
+        log(f"Using cached {'segment' if section else 'video'}: {url}")
         return video, json.loads(metadata.read_text())
     if offline():
         raise VideoError("Video not cached and EIDOLON_OFFLINE=1")
     folder.mkdir(exist_ok=True)
     with tempfile.TemporaryDirectory(dir=root) as td:
         tmp = Path(td)
-        run(yt_args() + ["--no-progress", "--no-warnings", "--max-filesize", "500M",
-                         "-f", "bv*[height<=1080]+ba/b[height<=1080]/b",
-                         "--merge-output-format", "mp4", "--write-info-json",
-                         "-o", str(tmp / "source.%(ext)s"), "--", url], timeout=900)
+        args = yt_args() + ["--newline", "--progress", "--socket-timeout", "20",
+                            "--retries", "2", "--fragment-retries", "2", "--max-filesize", "500M"]
+        if section is not None:
+            log(f"Downloading only requested range {section[0]}–{section[1]}s: {url}")
+            args += ["--download-sections", f"*{section[0]}-{section[1]}",
+                     "--force-keyframes-at-cuts", "-f",
+                     "bv[height<=1080][ext=mp4]/b[height<=1080][ext=mp4]/bv[height<=1080]/b[height<=1080]"]
+        else:
+            log(f"Downloading video: {url}")
+            args += ["-f", "bv*[height<=1080]+ba/b[height<=1080]/b"]
+        run_visible(args + ["--merge-output-format", "mp4", "--write-info-json",
+                            "-o", str(tmp / "source.%(ext)s"), "--", url], timeout=900)
         candidates = [p for p in tmp.glob("source.*") if p.suffix in
                       (".mp4", ".webm", ".mkv", ".mov")]
         if len(candidates) != 1:
@@ -114,14 +146,23 @@ def download(url):
         meta = {"provider": "yt-dlp", "source_url": url,
                 "title": info.get("title"), "creator": info.get("uploader"),
                 "license": info.get("license") or "unverified",
-                "duration": info.get("duration")}
+                "duration": info.get("duration"), "downloaded_range": section}
         normalized = tmp / "normalized.mp4"
-        run([executable("ffmpeg"), "-v", "error", "-y", "-i", str(candidates[0]),
-             "-map", "0:v:0", "-map", "0:a:0?", "-c:v", "libx264",
-             "-vf", "scale=trunc(iw/2)*2:trunc(ih/2)*2", "-pix_fmt", "yuv420p",
-             "-preset", "fast", "-c:a", "aac", "-movflags", "+faststart",
-             str(normalized)], timeout=900)
-        os.replace(normalized, video)
+        if candidates[0].suffix == ".mp4":
+            os.replace(candidates[0], video)
+        else:
+            log("Remuxing downloaded media without re-encoding")
+            try:
+                run([executable("ffmpeg"), "-v", "error", "-y", "-i", str(candidates[0]),
+                     "-map", "0:v:0", "-map", "0:a:0?", "-c", "copy",
+                     "-movflags", "+faststart", str(normalized)], timeout=300)
+            except VideoError:
+                log("Container requires conversion; encoding compatible MP4")
+                run([executable("ffmpeg"), "-v", "error", "-y", "-i", str(candidates[0]),
+                     "-map", "0:v:0", "-map", "0:a:0?", "-c:v", "libx264",
+                     "-vf", "scale=trunc(iw/2)*2:trunc(ih/2)*2", "-pix_fmt", "yuv420p",
+                     "-preset", "ultrafast", "-c:a", "aac", str(normalized)], timeout=900)
+            os.replace(normalized, video)
         tempmeta = tmp / "source.json"
         tempmeta.write_text(json.dumps(meta, indent=2))
         os.replace(tempmeta, metadata)
@@ -198,18 +239,20 @@ def inspect(path, threshold=0.32):
 def prepare_video(media, root, work):
     validate(media)
     meta = None
+    trim, speed, effects = media.get("trim"), media.get("speed", 1), media.get("effects", [])
     if "search" in media:
         rank = media.get("result", 0)
         results = search(media["search"], rank + 1)
         if rank >= len(results):
             raise VideoError("No matching video search result")
-        source, meta = download(results[rank]["url"])
+        source, meta = download(results[rank]["url"], section=trim) if trim else download(results[rank]["url"])
         meta = dict(meta, query=media["search"], result=rank)
     elif allowed_url(media["src"]):
-        source, meta = download(media["src"])
+        source, meta = download(media["src"], section=trim) if trim else download(media["src"])
     else:
         source = (root / media["src"]).resolve()
-    trim, speed, effects = media.get("trim"), media.get("speed", 1), media.get("effects", [])
+    if trim and meta is not None:
+        trim = [0, trim[1] - trim[0]]
     if trim or speed != 1 or effects:
         if not source.is_file():
             raise VideoError(f"Missing video: {source}")
@@ -217,6 +260,7 @@ def prepare_video(media, root, work):
         st = source.stat()
         target = work / (key([str(source), st.st_mtime_ns, st.st_size, trim, speed, effects]) + ".mp4")
         if not target.is_file():
+            log("Applying trim, playback speed and effects")
             args = [executable("ffmpeg"), "-v", "error", "-y", "-i", str(source)]
             # Trim before changing timestamps so end is in source time.
             filters = []

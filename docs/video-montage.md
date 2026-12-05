@@ -34,3 +34,5 @@ Search returns candidate URLs, not a rights clearance. X is supported by explici
 ```
 
 Use frames for sub-second cuts. trim is a pair of source seconds, speed changes playback rate, and effects apply in order. Presets: monochrome, contrast, red, cyan, grain, glitch, vignette, flip. Short clips still loop to fill a scene as in the original Babel renderer; make scene frame counts match the edited clip when looping is undesirable. Original footage audio is not mixed by the video background renderer; use the existing scene audio or project music fields. The inspect command reports FFprobe metadata and FFmpeg scene-change timestamps, not semantic AI analysis. Beat synchronization and arbitrary overlapping video layers are not yet implemented.
+
+Remote scenes with `trim` request just the selected range from yt-dlp, cached separately by URL and range. Download and processing progress goes to stderr; command JSON stays on stdout. Search results are cached as well. Range transfer depends on provider support and can still require extra data or time for keyframe alignment. Whole-file downloads remain available via `videos download`.
