@@ -247,6 +247,10 @@ def prepare(source, target, attribution_path=None, cache_dir=None):
         latex.validate_project(project)
     except latex.LatexError as exc:
         raise AssetError(str(exc)) from exc
+    video_path = Path(os.environ.get("EIDOLON_VIDEO_SOURCE", str(Path(__file__).with_name("video_assets.py"))))
+    video_spec = importlib.util.spec_from_file_location("eidolon_video", video_path)
+    video = importlib.util.module_from_spec(video_spec)
+    video_spec.loader.exec_module(video)
     credits = []
     if "music" in project:
         project["music"] = _absolute(project["music"], root)
@@ -257,6 +261,14 @@ def prepare(source, target, attribution_path=None, cache_dir=None):
             scene["audio"] = _absolute(scene["audio"], root)
         media = scene.get("media")
         if not isinstance(media, dict):
+            continue
+        if media.get("kind") == "video":
+            try:
+                meta = video.prepare_video(media, root, target.parent / "video-assets")
+            except (video.VideoError, OSError, ValueError) as exc:
+                raise AssetError(f"Scene {index + 1}: {exc}") from exc
+            if meta:
+                credits.append({"scene": index + 1, **meta})
             continue
         if "search" in media:
             if media.get("provider", "commons") != "commons":
@@ -326,7 +338,7 @@ def main(argv=None):
             print(str(path))
         elif args.command == "prepare":
             credits = prepare(args.source, args.target, args.attribution)
-            print("eidolon: resolved " + str(len(credits)) + " Commons image(s)", file=sys.stderr)
+            print("eidolon: resolved " + str(len(credits)) + " remote media asset(s)", file=sys.stderr)
         return 0
     except (AssetError, OSError) as e:
         print("eidolon images: " + str(e), file=sys.stderr)

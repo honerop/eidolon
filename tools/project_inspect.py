@@ -118,7 +118,22 @@ def analyze(path):
                     problems.append(f"{label}: invalid motion {motion!r}")
                 if motion != "none" and media_kind != "image":
                     problems.append(f"{label}: motion is supported only for images")
-                if "search" in media:
+                if media_kind == "video":
+                    video_path = Path(os.environ.get("EIDOLON_VIDEO_SOURCE", str(Path(__file__).with_name("video_assets.py"))))
+                    video_spec = importlib.util.spec_from_file_location("eidolon_video", video_path)
+                    video = importlib.util.module_from_spec(video_spec)
+                    video_spec.loader.exec_module(video)
+                    try:
+                        video.validate(media)
+                    except video.VideoError as exc:
+                        problems.append(f"{label}: {exc}")
+                    source_name = media.get("search", media.get("src", ""))
+                    if "search" in media or video.allowed_url(source_name):
+                        media_status = "remote-video"
+                        warnings.append(f"{label}: remote video rights and availability are unverified")
+                    else:
+                        media_status = _file_status(source.parent, source_name, problems, "media", label)
+                elif "search" in media:
                     source_name = media["search"]
                     media_status = "remote-commons"
                     if media_kind != "image" or not isinstance(source_name, str) or not source_name.strip():

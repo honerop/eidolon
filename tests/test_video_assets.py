@@ -1,0 +1,41 @@
+import importlib.util
+import pathlib
+import tempfile
+import unittest
+from unittest.mock import patch
+
+path = pathlib.Path(__file__).resolve().parents[1] / "tools" / "video_assets.py"
+spec = importlib.util.spec_from_file_location("video_assets", path)
+video = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(video)
+
+
+class VideoTests(unittest.TestCase):
+    def test_allowed_urls(self):
+        for url in ("https://youtu.be/abc", "https://www.youtube.com/watch?v=abc", "https://x.com/u/status/1"):
+            self.assertTrue(video.allowed_url(url))
+        for url in ("http://x.com/a", "https://x.com.evil.example/a", "https://evil.example/x.com"):
+            self.assertFalse(video.allowed_url(url))
+
+    def test_invalid_edits(self):
+        for opts in ({"trim":[3,2]}, {"speed":0}, {"effects":["unknown"]}, {"speed":True}):
+            with self.assertRaises(video.VideoError):
+                video.validate({"src":"a.mp4", **opts})
+
+    def test_local_no_edit(self):
+        with tempfile.TemporaryDirectory() as td:
+            root = pathlib.Path(td)
+            (root / "a.mp4").touch()
+            media = {"kind":"video", "src":"a.mp4"}
+            self.assertIsNone(video.prepare_video(media, root, root/"work"))
+            self.assertEqual(media["src"], str(root/"a.mp4"))
+
+    def test_search_resolution(self):
+        with tempfile.TemporaryDirectory() as td:
+            root = pathlib.Path(td)
+            media = {"kind":"video", "search":"robot", "result":0}
+            url = "https://youtu.be/abc"
+            with patch.object(video,"search",return_value=[{"url":url}]), patch.object(video,"download",return_value=(root/"cached.mp4",{"source_url":url})):
+                meta = video.prepare_video(media, root, root/"work")
+            self.assertEqual(meta["query"],"robot")
+            self.assertNotIn("search",media)

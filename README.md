@@ -25,6 +25,10 @@ Output is H.264 MP4 plus a separate SRT subtitle file. Narration uses Edge TTS
 when available and falls back to bundled offline espeak-ng if Edge fails.
 Only the Edge provider needs an internet connection.
 
+## Video sourcing and montage editing
+
+See [the video montage workflow](docs/video-montage.md) for YouTube/X acquisition, YouTube search, scene detection, trim, playback speed, effects and a JSON example.
+
 ## Keyless image sourcing (Wikimedia Commons)
 
 Eidolon can find real, freely licensed images without API keys. Add `media.search` to any scene to use Wikimedia Commons as a background:
