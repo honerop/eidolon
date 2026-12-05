@@ -23,3 +23,31 @@ nix run . -- examples/video-layers.json layers.mp4
 ```
 
 The test pattern kind accepts testsrc2, smptebars, smptehdbars and rgbtestsrc. Ordinary content should use kind video.
+
+
+## Animated layers
+
+Use keyframes for x, y (pixels), rotation (degrees), or opacity (0–1). Each point has at (seconds relative to layer start), value, and optional ease (linear, smooth, ease-in, ease-out, hold). Easing is specified on the destination point. Values before the first or after the last point hold steady.
+
+```json
+{
+  "kind": "video",
+  "src": "dance.mp4",
+  "width": 480,
+  "height": 270,
+  "fade_in": 0.15,
+  "fade_out": 0.25,
+  "shake": {"amount": 5, "frequency": 11},
+  "keyframes": {
+    "x": [{"at":0,"value":-480},{"at":0.5,"value":80,"ease":"ease-out"}],
+    "rotation": [{"at":0,"value":-15},{"at":0.5,"value":0,"ease":"smooth"}],
+    "opacity": [{"at":0,"value":0.3},{"at":0.5,"value":0.9}]
+  }
+}
+```
+
+Rotation is clipped to the layer rectangle. Position, rotation and shake require normal blend; opacity animation/fades also work on full-frame non-normal blends. Fades are measured in seconds and multiply opacity. Layer effects on video are applied during existing video preparation (which may remove an alpha channel); image and generated layers apply them in the composition.
+
+Additional layer sources: {"kind":"image","src":"local.png"} and {"kind":"solid","color":"#ff0033"}. Images loop indefinitely. A scene can have post_effects, an ordered array of effect names applied to its composed background before Babel text/graphics. New effects: vertical-flip, negative, blur, sharpen, warm, cold, scanlines, vivid, soft-glow. Existing effects remain unchanged. No arbitrary FFmpeg code is accepted.
+
+Try examples/motion-hype.json for a fully offline animation demo.

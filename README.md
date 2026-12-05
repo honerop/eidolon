@@ -31,7 +31,7 @@ Generate an offline instrumental soundtrack from JSON, or render the included `e
 
 ## Overlapping video layers
 
-Mix several videos in one scene, with opacity, chroma key, positioning, independent timing and blend modes. See [video layers](docs/video-layers.md).
+Mix several videos in one scene, with opacity, chroma key, positioning, independent timing, blend modes, animated keyframes, fades, shake, rotation and scene post-processing. See [video layers](docs/video-layers.md).
 
 ## Video sourcing and montage editing
 

@@ -1,0 +1,158 @@
+{
+  "width": 640,
+  "height": 360,
+  "fps": 30,
+  "music_volume": 95,
+  "music": {
+    "preset": "hardstyle",
+    "bpm": 180,
+    "drive": 0.9,
+    "drop_beat": 3
+  },
+  "scenes": [
+    {
+      "frames": 60,
+      "background": "ink",
+      "layers": [
+        {
+          "kind": "pattern",
+          "pattern": "testsrc2",
+          "effects": [
+            "cold",
+            "scanlines"
+          ]
+        },
+        {
+          "kind": "solid",
+          "color": "#ff0055",
+          "blend": "screen",
+          "opacity": 0.28,
+          "fade_in": 0.3,
+          "fade_out": 0.5
+        },
+        {
+          "kind": "pattern",
+          "pattern": "rgbtestsrc",
+          "width": 280,
+          "height": 160,
+          "y": 100,
+          "opacity": 0.8,
+          "fade_in": 0.15,
+          "fade_out": 0.2,
+          "shake": {
+            "amount": 4,
+            "frequency": 12
+          },
+          "keyframes": {
+            "x": [
+              {
+                "at": 0,
+                "value": -280
+              },
+              {
+                "at": 0.5,
+                "value": 180,
+                "ease": "ease-out"
+              },
+              {
+                "at": 1.5,
+                "value": 310,
+                "ease": "smooth"
+              }
+            ],
+            "rotation": [
+              {
+                "at": 0,
+                "value": -12
+              },
+              {
+                "at": 0.5,
+                "value": 0
+              },
+              {
+                "at": 1.5,
+                "value": 12
+              }
+            ],
+            "opacity": [
+              {
+                "at": 0,
+                "value": 0.4
+              },
+              {
+                "at": 0.5,
+                "value": 1
+              },
+              {
+                "at": 1.7,
+                "value": 0.6
+              }
+            ]
+          }
+        }
+      ],
+      "post_effects": [
+        "sharpen"
+      ],
+      "elements": [
+        {
+          "kind": "text",
+          "value": "MOTION",
+          "x": 35,
+          "y": 325,
+          "font_size": 64,
+          "weight": "bold",
+          "fill": "white"
+        }
+      ]
+    },
+    {
+      "frames": 60,
+      "layers": [
+        {
+          "kind": "pattern",
+          "pattern": "rgbtestsrc",
+          "effects": [
+            "negative"
+          ]
+        },
+        {
+          "kind": "pattern",
+          "pattern": "testsrc2",
+          "blend": "screen",
+          "keyframes": {
+            "opacity": [
+              {
+                "at": 0,
+                "value": 0.1
+              },
+              {
+                "at": 0.5,
+                "value": 0.85,
+                "ease": "smooth"
+              },
+              {
+                "at": 1.8,
+                "value": 0.2
+              }
+            ]
+          }
+        }
+      ],
+      "post_effects": [
+        "scanlines"
+      ],
+      "elements": [
+        {
+          "kind": "text",
+          "value": "EIDOLON",
+          "x": 35,
+          "y": 325,
+          "font_size": 64,
+          "fill": "white",
+          "weight": "bold"
+        }
+      ]
+    }
+  ]
+}

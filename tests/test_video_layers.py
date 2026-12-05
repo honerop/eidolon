@@ -41,3 +41,24 @@ class LayerTests(unittest.TestCase):
                 {"kind":"pattern","pattern":"rgbtestsrc","blend":"screen","opacity":0.5}]}
             video.composite_layers(scene,{"width":320,"height":180,"fps":24},root,root/"work")
             self.assertTrue(Path(scene["media"]["src"]).stat().st_size)
+
+
+    def test_keyframe_validation(self):
+        for keys in ({"x":[{"at":1,"value":0},{"at":0,"value":100}]},
+                     {"opacity":[{"at":0,"value":2}]}, {"unknown":[]}):
+            with self.assertRaises(video.VideoError):
+                video.validate_layers({"layers":[{"kind":"solid","color":"#ffffff","keyframes":keys}]},320,180,24)
+
+    @unittest.skipUnless(shutil.which("ffmpeg"), "requires FFmpeg")
+    def test_animation_and_post_effects(self):
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            scene = {"frames":24,"layers":[
+                {"kind":"solid","color":"#112233"},
+                {"kind":"pattern","pattern":"testsrc2","width":160,"height":90,
+                 "fade_in":0.15,"fade_out":0.2,"rotation":8,
+                 "keyframes":{"x":[{"at":0,"value":0},{"at":0.8,"value":120,"ease":"smooth"}],
+                              "opacity":[{"at":0,"value":0.3},{"at":0.8,"value":0.9}]}}
+                ],"post_effects":["sharpen"]}
+            video.composite_layers(scene,{"width":320,"height":180,"fps":24},root,root/"work")
+            self.assertTrue(Path(scene["media"]["src"]).stat().st_size)

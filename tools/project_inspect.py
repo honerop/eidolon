@@ -122,7 +122,7 @@ def analyze(path):
                 media_kind, media_status = "layers", "ready"
                 source_name = str(len(scene["layers"])) + " layers"
                 for li, layer in enumerate(scene["layers"],1):
-                    if layer.get("kind","video") == "pattern":
+                    if layer.get("kind","video") in ("pattern","solid"):
                         continue
                     src = layer.get("src")
                     if "search" in layer or video.allowed_url(src):

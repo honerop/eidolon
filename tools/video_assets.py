@@ -184,6 +184,15 @@ PRESETS = {
     "glitch": "rgbashift=rh=5:bh=-5",
     "vignette": "vignette=PI/4",
     "flip": "hflip",
+    "vertical-flip": "vflip",
+    "negative": "negate",
+    "blur": "gblur=sigma=3",
+    "sharpen": "unsharp=5:5:1.2",
+    "warm": "colorbalance=rs=.13:bs=-.1",
+    "cold": "colorbalance=rs=-.1:bs=.18",
+    "scanlines": "drawgrid=w=iw:h=4:t=1:c=black@0.22",
+    "vivid": "eq=contrast=1.6:saturation=1.35",
+    "soft-glow": "gblur=sigma=0.8,eq=brightness=0.06:saturation=1.15",
 }
 
 
@@ -301,6 +310,68 @@ def layer_int(value, field, lo, hi):
     return value
 
 
+
+KEYFRAME_FIELDS = {"x":(-8192,8192), "y":(-8192,8192),
+                   "rotation":(-3600,3600), "opacity":(0,1)}
+EASINGS = {"linear","smooth","ease-in","ease-out","hold"}
+
+
+def validate_animation(layer, length):
+    keys = layer.get("keyframes", {})
+    if not isinstance(keys, dict) or any(k not in KEYFRAME_FIELDS for k in keys):
+        raise VideoError("keyframes must map x, y, rotation or opacity to point arrays")
+    for field, points in keys.items():
+        if not isinstance(points, list) or not 1 <= len(points) <= 64:
+            raise VideoError(f"{field} keyframes require 1 to 64 points")
+        previous = -1
+        for p in points:
+            if not isinstance(p, dict):
+                raise VideoError("keyframe must be an object")
+            at = number(p.get("at"), "keyframe.at", 0, length)
+            number(p.get("value"), "keyframe.value", *KEYFRAME_FIELDS[field])
+            if at <= previous:
+                raise VideoError("keyframe times must strictly increase")
+            if p.get("ease","linear") not in EASINGS:
+                raise VideoError("unknown keyframe easing")
+            previous = at
+    number(layer.get("rotation",0), "rotation", -3600, 3600)
+    number(layer.get("fade_in",0), "fade_in", 0, length)
+    number(layer.get("fade_out",0), "fade_out", 0, length)
+    shake = layer.get("shake")
+    if shake is not None:
+        if not isinstance(shake,dict):
+            raise VideoError("shake must be an object")
+        number(shake.get("amount",8),"shake.amount",0,200)
+        number(shake.get("frequency",12),"shake.frequency",0.1,60)
+
+
+def key_expr(points, default, time):
+    """Compile bounded, validated numeric keyframes to an FFmpeg expression."""
+    if not points:
+        return str(default)
+    result = str(points[-1]["value"])
+    for a,b in reversed(list(zip(points,points[1:]))):
+        u = f"clip(({time}-{a['at']})/{b['at']-a['at']},0,1)"
+        ease = b.get("ease","linear")
+        if ease == "smooth":
+            u = f"({u})*({u})*(3-2*({u}))"
+        elif ease == "ease-in":
+            u = f"({u})*({u})"
+        elif ease == "ease-out":
+            u = f"1-(1-({u}))*(1-({u}))"
+        elif ease == "hold":
+            u = "0"
+        value = f"{a['value']}+({b['value']-a['value']})*({u})"
+        result = f"if(lt({time},{b['at']}),{value},{result})"
+    return f"if(lt({time},{points[0]['at']}),{points[0]['value']},{result})"
+
+
+def effect_list(value, field):
+    if not isinstance(value,list) or len(value)>12 or any(not isinstance(x,str) or x not in PRESETS for x in value):
+        raise VideoError(f"{field} must be a list of up to 12 known effects")
+    return [PRESETS[x] for x in value]
+
+
 def validate_layers(scene, width, height, fps):
     width = layer_int(width, "width", 64, 8192)
     height = layer_int(height, "height", 64, 8192)
@@ -309,6 +380,7 @@ def validate_layers(scene, width, height, fps):
         raise VideoError("Layered video requires even canvas dimensions")
     frames = layer_int(scene.get("frames", fps * scene.get("duration", 4)), "frames", 1, 18000)
     duration = frames / fps
+    effect_list(scene.get("post_effects",[]), "post_effects")
     layers = scene.get("layers")
     if "media" in scene:
         raise VideoError("Use either scene.media or scene.layers; put the background video first in layers")
@@ -324,8 +396,16 @@ def validate_layers(scene, width, height, fps):
             elif kind == "pattern":
                 if layer.get("pattern") not in LAYER_PATTERNS:
                     raise VideoError("unknown built-in test pattern")
+            elif kind == "solid":
+                if not isinstance(layer.get("color"),str) or not re.fullmatch(r"#[0-9a-fA-F]{6}",layer["color"]):
+                    raise VideoError("solid layer requires color #RRGGBB")
+            elif kind == "image":
+                src = layer.get("src")
+                if not isinstance(src,str) or not src.strip() or "://" in src:
+                    raise VideoError("image layer requires a local src")
             else:
-                raise VideoError("layer kind must be video or pattern")
+                raise VideoError("layer kind must be video, image, solid or pattern")
+            effect_list(layer.get("effects",[]),"effects")
             x = layer_int(layer.get("x", 0), "x", -8192, 8192)
             y = layer_int(layer.get("y", 0), "y", -8192, 8192)
             w = layer_int(layer.get("width", width), "width", 2, 8192)
@@ -335,6 +415,7 @@ def validate_layers(scene, width, height, fps):
             end = number(layer.get("end", duration), "end", 0, duration)
             if start >= end:
                 raise VideoError("end must be after start")
+            validate_animation(layer,end-start)
             if layer.get("fit", "cover") not in ("cover", "contain", "stretch"):
                 raise VideoError("fit must be cover, contain or stretch")
             if not isinstance(layer.get("loop", True), bool):
@@ -348,7 +429,7 @@ def validate_layers(scene, width, height, fps):
                     raise VideoError("chroma_key.color must be #RRGGBB")
                 number(chroma.get("similarity", .15), "similarity", .01, 1)
                 number(chroma.get("softness", .1), "softness", 0, 1)
-            if blend != "normal" and (x or y or w != width or h != height or start != 0 or chroma is not None or not layer.get("loop", True)):
+            if blend != "normal" and (x or y or w != width or h != height or start != 0 or chroma is not None or not layer.get("loop", True) or layer.get("rotation",0) or layer.get("shake") or any(k in layer.get("keyframes",{}) for k in ("x","y","rotation"))):
                 raise VideoError("non-normal blend requires full canvas, start=0, loop=true and no chroma_key")
         except (VideoError, TypeError) as exc:
             raise VideoError(f"Layer {i}: {exc}") from exc
@@ -371,6 +452,15 @@ def composite_layers(scene, project, root, work):
         kind = layer.get("kind", "video")
         if kind == "pattern":
             args += ["-f", "lavfi", "-i", f"{layer['pattern']}=s={width}x{height}:r={fps}"]
+        elif kind == "solid":
+            args += ["-f","lavfi","-i",f"color=c=0x{layer['color'][1:]}:s={width}x{height}:r={fps}"]
+        elif kind == "image":
+            source = (root / layer["src"]).resolve()
+            if not source.is_file():
+                raise VideoError(f"Layer {i}: missing image {source}")
+            st = source.stat()
+            fingerprints.append([str(source),st.st_size,st.st_mtime_ns])
+            args += ["-loop","1","-framerate",str(fps),"-i",str(source)]
         else:
             layer["kind"] = "video"
             meta = prepare_video(layer, root, work)
@@ -398,18 +488,41 @@ def composite_layers(scene, project, root, work):
                         f"pad={w}:{h}:(ow-iw)/2:(oh-ih)/2:color=black@0"]
         else:
             filters.append(f"scale={w}:{h}")
-        filters += ["setsar=1","format=rgba"]
+        if kind != "video":
+            filters += effect_list(layer.get("effects",[]),"effects")
+        filters += ["setsar=1","format=rgba","setpts=PTS-STARTPTS"]
+        keys = layer.get("keyframes",{})
+        rotation = key_expr(keys.get("rotation"),layer.get("rotation",0),"t")
+        if keys.get("rotation") or layer.get("rotation",0):
+            filters.append(f"rotate=angle='({rotation})*PI/180':ow=iw:oh=ih:c=none")
         chroma = layer.get("chroma_key")
         if chroma:
             filters.append(f"colorkey=0x{chroma['color'][1:]}:{chroma.get('similarity',.15)}:{chroma.get('softness',.1)}")
         if blend == "normal":
-            filters += [f"colorchannelmixer=aa={opacity}",f"setpts=PTS-STARTPTS+{start}/TB"]
+            if keys.get("opacity"):
+                alpha = key_expr(keys["opacity"],opacity,"T")
+                filters += ["format=gbrap",f"geq=r='r(X,Y)':g='g(X,Y)':b='b(X,Y)':a='alpha(X,Y)*({alpha})'","format=rgba"]
+            else:
+                filters.append(f"colorchannelmixer=aa={opacity}")
+            if layer.get("fade_in",0):
+                filters.append(f"fade=t=in:st=0:d={layer['fade_in']}:alpha=1")
+            if layer.get("fade_out",0):
+                filters.append(f"fade=t=out:st={end-start-layer['fade_out']}:d={layer['fade_out']}:alpha=1")
+            filters.append(f"setpts=PTS-STARTPTS+{start}/TB")
         else:
             filters += ["format=gbrp","setpts=PTS-STARTPTS"]
         graph.append(f"[{i}:v]"+",".join(filters)+f"[v{i}]")
         enable = f"gte(t,{start})*lt(t,{end})"
         if blend == "normal":
-            op = f"overlay=x={x}:y={y}:enable='{enable}':eof_action=pass:repeatlast=0:format=auto"
+            clock = f"(t-{start})"
+            xx = key_expr(keys.get("x"),x,clock)
+            yy = key_expr(keys.get("y"),y,clock)
+            shake = layer.get("shake")
+            if shake:
+                amount, frequency = shake.get("amount",8),shake.get("frequency",12)
+                xx += f"+{amount}*sin(2*PI*{frequency}*{clock})"
+                yy += f"+{amount}*0.7*cos(2*PI*{frequency}*1.17*{clock})"
+            op = f"overlay=x='{xx}':y='{yy}':enable='{enable}':eof_action=pass:repeatlast=0:format=auto"
         else:
             # Blend in RGB, with A as the base and B as the upper layer.
             graph.append(f"[b{i-1}]format=gbrp[c{i}]")
@@ -422,11 +535,17 @@ def composite_layers(scene, project, root, work):
                 "lighten": "max(A,B)",
                 "darken": "min(A,B)",
             }
-            expr = f"A*(1-{opacity})+{opacity}*({formulas[blend]})"
+            alpha = key_expr(keys.get("opacity"),opacity,"T")
+            if layer.get("fade_in",0):
+                alpha = f"({alpha})*clip(T/{layer['fade_in']},0,1)"
+            if layer.get("fade_out",0):
+                alpha = f"({alpha})*clip(({end}-T)/{layer['fade_out']},0,1)"
+            expr = f"A*(1-({alpha}))+({alpha})*({formulas[blend]})"
             op = f"blend=all_expr='{expr}':enable='{enable}'"
         base = f"b{i-1}" if blend=="normal" else f"c{i}"
         graph.append(f"[{base}][v{i}]{op}[b{i}]")
-    graph.append(f"[b{len(scene['layers'])}]format=yuv420p[out]")
+    post = effect_list(scene.get("post_effects",[]),"post_effects")
+    graph.append(f"[b{len(scene['layers'])}]"+",".join(post+["scale="+str(width)+":"+str(height),"format=yuv420p"])+"[out]")
     target = work / ("layers-"+key(fingerprints)+".mp4")
     if not target.is_file() or not target.stat().st_size:
         log(f"Compositing {len(scene['layers'])} video layers ({frames} frames)")
