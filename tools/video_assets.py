@@ -58,8 +58,10 @@ def key(value):
 
 
 def yt_args():
-    return [executable("yt-dlp"), "--ignore-config", "--no-playlist",
-            "--ffmpeg-location", str(Path(executable("ffmpeg")).parent) if "/" in executable("ffmpeg") else executable("ffmpeg")]
+    args = [executable("yt-dlp"), "--ignore-config", "--no-playlist"]
+    if "/" in executable("ffmpeg"):
+        args += ["--ffmpeg-location", str(Path(executable("ffmpeg")).parent)]
+    return args
 
 
 def search(query, limit=5):
@@ -207,17 +209,15 @@ def prepare_video(media, root, work):
         source, meta = download(media["src"])
     else:
         source = (root / media["src"]).resolve()
-        if not source.is_file():
-            raise VideoError(f"Missing video: {source}")
     trim, speed, effects = media.get("trim"), media.get("speed", 1), media.get("effects", [])
     if trim or speed != 1 or effects:
+        if not source.is_file():
+            raise VideoError(f"Missing video: {source}")
         work.mkdir(parents=True, exist_ok=True)
         st = source.stat()
         target = work / (key([str(source), st.st_mtime_ns, st.st_size, trim, speed, effects]) + ".mp4")
         if not target.is_file():
             args = [executable("ffmpeg"), "-v", "error", "-y", "-i", str(source)]
-            if trim:
-                args += ["-ss", str(trim[0]), "-t", str((trim[1]-trim[0])/speed)]
             # Trim before changing timestamps so end is in source time.
             filters = []
             if trim:

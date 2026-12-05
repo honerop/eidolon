@@ -1,6 +1,8 @@
 import importlib.util
 import pathlib
 import tempfile
+import shutil
+import subprocess
 import unittest
 from unittest.mock import patch
 
@@ -39,3 +41,20 @@ class VideoTests(unittest.TestCase):
                 meta = video.prepare_video(media, root, root/"work")
             self.assertEqual(meta["query"],"robot")
             self.assertNotIn("search",media)
+
+
+    @unittest.skipUnless(shutil.which("ffmpeg") and shutil.which("ffprobe"), "requires FFmpeg")
+    def test_real_trim_speed_and_grade(self):
+        with tempfile.TemporaryDirectory() as td:
+            root = pathlib.Path(td)
+            source = root / "source.mp4"
+            subprocess.run(["ffmpeg","-v","error","-f","lavfi","-i",
+                            "testsrc2=size=128x72:rate=30:duration=4",
+                            "-c:v","libx264",str(source)], check=True)
+            media = {"kind":"video","src":str(source),"trim":[1,3],
+                     "speed":2,"effects":["monochrome","grain"]}
+            video.prepare_video(media,root,root/"work")
+            info = video.probe(media["src"])
+            self.assertAlmostEqual(float(info["format"]["duration"]),1.0,delta=0.15)
+            self.assertEqual(info["streams"][0]["codec_name"],"h264")
+            self.assertNotIn("trim",media)

@@ -129,7 +129,7 @@
           app = appFor system;
         in {
           babel-director = director;
-          assets = pkgs.runCommand "eidolon-assets-tests" { nativeBuildInputs = [ pkgs.python3 ]; } ''
+          assets = pkgs.runCommand "eidolon-assets-tests" { nativeBuildInputs = [ pkgs.python3 pkgs.ffmpeg ]; } ''
             cd ${./.}
             ${pkgs.python3}/bin/python -m unittest discover -s tests -p 'test_*.py' -v
             touch "$out"
