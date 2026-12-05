@@ -405,15 +405,25 @@ def composite_layers(scene, project, root, work):
         if blend == "normal":
             filters += [f"colorchannelmixer=aa={opacity}",f"setpts=PTS-STARTPTS+{start}/TB"]
         else:
-            filters += ["format=yuv444p","setpts=PTS-STARTPTS"]
+            filters += ["format=gbrp","setpts=PTS-STARTPTS"]
         graph.append(f"[{i}:v]"+",".join(filters)+f"[v{i}]")
         enable = f"gte(t,{start})*lt(t,{end})"
         if blend == "normal":
             op = f"overlay=x={x}:y={y}:enable='{enable}':eof_action=pass:repeatlast=0:format=auto"
         else:
-            # Convert base to the same planar format as the top input.
-            graph.append(f"[b{i-1}]format=yuv444p[c{i}]")
-            op = f"blend=all_mode={blend}:all_opacity={opacity}:enable='{enable}'"
+            # Blend in RGB, with A as the base and B as the upper layer.
+            graph.append(f"[b{i-1}]format=gbrp[c{i}]")
+            formulas = {
+                "screen": "255-(255-A)*(255-B)/255",
+                "multiply": "A*B/255",
+                "addition": "min(255,A+B)",
+                "overlay": "if(lt(A,128),2*A*B/255,255-2*(255-A)*(255-B)/255)",
+                "difference": "abs(A-B)",
+                "lighten": "max(A,B)",
+                "darken": "min(A,B)",
+            }
+            expr = f"A*(1-{opacity})+{opacity}*({formulas[blend]})"
+            op = f"blend=all_expr='{expr}':enable='{enable}'"
         base = f"b{i-1}" if blend=="normal" else f"c{i}"
         graph.append(f"[{base}][v{i}]{op}[b{i}]")
     graph.append(f"[b{len(scene['layers'])}]format=yuv420p[out]")
