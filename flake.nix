@@ -70,6 +70,7 @@
           export EIDOLON_PDFTOCAIRO="${pkgs."poppler-utils"}/bin/pdftocairo"
           export EIDOLON_EDGE_TTS="${python}/bin/edge-tts"
           export EIDOLON_ESPEAK="${pkgs.espeak-ng}/bin/espeak-ng"
+          export EIDOLON_AUDIO_SOURCE="${./tools/audio_gen.py}"
           export EIDOLON_VIDEO_SOURCE="${./tools/video_assets.py}"
           export EIDOLON_YT_DLP="${pkgs.yt-dlp}/bin/yt-dlp"
           export EIDOLON_FFPROBE="${pkgs.ffmpeg}/bin/ffprobe"
@@ -86,6 +87,11 @@
           export BABEL_PROCESS_TIMEOUT_MS=1800000
           export EIDOLON_WORK="$(mktemp -d)"
           trap 'rm -rf "$EIDOLON_WORK"' EXIT
+          if [ "''${1-}" = "audio" ]; then
+            shift
+            "${python}/bin/python3" "${./tools/audio_gen.py}" "$@"
+            exit 0
+          fi
           if [ "''${1-}" = "videos" ]; then
             shift
             "${python}/bin/python3" "${./tools/video_assets.py}" "$@"

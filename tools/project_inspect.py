@@ -83,7 +83,16 @@ def analyze(path):
     if not isinstance(scenes, list) or not scenes:
         problems.append("scenes must be a nonempty array")
         scenes = []
-    if "music" in project:
+    audio_path = Path(os.environ.get("EIDOLON_AUDIO_SOURCE", str(Path(__file__).with_name("audio_gen.py"))))
+    audio_spec = importlib.util.spec_from_file_location("eidolon_audio", audio_path)
+    audio = importlib.util.module_from_spec(audio_spec)
+    audio_spec.loader.exec_module(audio)
+    if isinstance(project.get("music"), dict):
+        try:
+            audio.validate(project["music"], audio.timeline_duration(project))
+        except (audio.AudioError, ValueError, TypeError) as exc:
+            problems.append("Generated music: " + str(exc))
+    elif "music" in project:
         _file_status(source.parent, project["music"], problems, "music", "project")
     total = 0
     for i, scene in enumerate(scenes, 1):

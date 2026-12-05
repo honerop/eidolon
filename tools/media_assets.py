@@ -252,7 +252,19 @@ def prepare(source, target, attribution_path=None, cache_dir=None):
     video = importlib.util.module_from_spec(video_spec)
     video_spec.loader.exec_module(video)
     credits = []
-    if "music" in project:
+    audio_path = Path(os.environ.get("EIDOLON_AUDIO_SOURCE", str(Path(__file__).with_name("audio_gen.py"))))
+    audio_spec = importlib.util.spec_from_file_location("eidolon_audio", audio_path)
+    audio = importlib.util.module_from_spec(audio_spec)
+    audio_spec.loader.exec_module(audio)
+    if isinstance(project.get("music"), dict):
+        try:
+            print("eidolon: synthesizing procedural soundtrack", file=sys.stderr, flush=True)
+            generated = target.parent / "generated-music.wav"
+            audio.synthesize(project["music"], generated, audio.timeline_duration(project))
+            project["music"] = str(generated.resolve())
+        except (audio.AudioError, OSError, ValueError, TypeError) as exc:
+            raise AssetError("Generated music: " + str(exc)) from exc
+    elif "music" in project:
         project["music"] = _absolute(project["music"], root)
     for index, scene in enumerate(project["scenes"]):
         if not isinstance(scene, dict):

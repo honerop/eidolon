@@ -1,0 +1,158 @@
+{
+  "width": 960,
+  "height": 540,
+  "fps": 24,
+  "music_volume": 85,
+  "music": {
+    "type": "procedural",
+    "preset": "cinematic",
+    "bpm": 120,
+    "seed": 42,
+    "bass": 0.85,
+    "drums": 0.85,
+    "pad": 0.65,
+    "events": [
+      {
+        "kind": "impact",
+        "at": 0,
+        "gain": 0.8,
+        "duration": 1
+      },
+      {
+        "kind": "riser",
+        "at": 3,
+        "duration": 1,
+        "gain": 0.8
+      },
+      {
+        "kind": "impact",
+        "at": 4,
+        "duration": 1,
+        "gain": 0.9
+      },
+      {
+        "kind": "whoosh",
+        "at": 5.5,
+        "duration": 0.5,
+        "gain": 0.6
+      },
+      {
+        "kind": "impact",
+        "at": 6,
+        "duration": 1,
+        "gain": 0.9
+      }
+    ]
+  },
+  "scenes": [
+    {
+      "duration": 2,
+      "background": "ink",
+      "elements": [
+        {
+          "kind": "circle",
+          "cx": 480,
+          "cy": 270,
+          "r": 120,
+          "fill": "cyan",
+          "from": {
+            "r": 10,
+            "opacity": 0
+          },
+          "start_percent": 0,
+          "end_percent": 85
+        },
+        {
+          "kind": "text",
+          "value": "SIGNAL",
+          "x": 310,
+          "y": 300,
+          "font_size": 86,
+          "fill": "white",
+          "weight": "bold"
+        }
+      ]
+    },
+    {
+      "duration": 2,
+      "background": "navy",
+      "elements": [
+        {
+          "kind": "rect",
+          "x": 80,
+          "y": 70,
+          "width": 800,
+          "height": 400,
+          "fill": "cyan",
+          "from": {
+            "width": 0
+          },
+          "start_percent": 0,
+          "end_percent": 80
+        },
+        {
+          "kind": "text",
+          "value": "ACCELERATE",
+          "x": 140,
+          "y": 305,
+          "font_size": 94,
+          "fill": "white",
+          "weight": "bold"
+        }
+      ]
+    },
+    {
+      "duration": 2,
+      "background": "ink",
+      "elements": [
+        {
+          "kind": "text",
+          "value": "NO LIMIT",
+          "x": 180,
+          "y": 300,
+          "font_size": 120,
+          "fill": "white",
+          "weight": "bold",
+          "from": {
+            "x": -300
+          },
+          "start_percent": 0,
+          "end_percent": 30
+        },
+        {
+          "kind": "line",
+          "x1": 80,
+          "y1": 340,
+          "x2": 880,
+          "y2": 340,
+          "stroke": "cyan",
+          "from": {
+            "x2": 80
+          },
+          "start_percent": 0,
+          "end_percent": 70
+        }
+      ]
+    },
+    {
+      "duration": 2,
+      "background": "ink",
+      "elements": [
+        {
+          "kind": "text",
+          "value": "EIDOLON",
+          "x": 190,
+          "y": 300,
+          "font_size": 125,
+          "fill": "cyan",
+          "weight": "bold",
+          "from": {
+            "opacity": 0
+          },
+          "start_percent": 0,
+          "end_percent": 15
+        }
+      ]
+    }
+  ]
+}

@@ -25,6 +25,10 @@ Output is H.264 MP4 plus a separate SRT subtitle file. Narration uses Edge TTS
 when available and falls back to bundled offline espeak-ng if Edge fails.
 Only the Edge provider needs an internet connection.
 
+## Procedural music and sound effects
+
+Generate an offline instrumental soundtrack from JSON, or render the included `examples/audio-hype.json`. See [procedural audio](docs/procedural-audio.md).
+
 ## Video sourcing and montage editing
 
 See [the video montage workflow](docs/video-montage.md) for YouTube/X acquisition, YouTube search, scene detection, trim, playback speed, effects and a JSON example.
