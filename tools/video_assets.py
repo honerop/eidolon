@@ -286,6 +286,154 @@ def prepare_video(media, root, work):
     return meta
 
 
+
+LAYER_PATTERNS = {"testsrc2", "smptebars", "smptehdbars", "rgbtestsrc"}
+BLENDS = {"normal", "screen", "multiply", "addition", "overlay", "difference", "lighten", "darken"}
+BACKGROUNDS = {"ink":"080d19","navy":"101c34","black":"000000","white":"f1f7ff",
+               "cyan":"48dff0","ice":"b9f9ff","muted":"8b9cb2","panel":"17253b",
+               "slate":"324059","blue":"6189ff","purple":"b592ff","rose":"ff8da9",
+               "red":"ff7088","orange":"ffbd75","yellow":"ffe18c","green":"7df1bc"}
+
+
+def layer_int(value, field, lo, hi):
+    if isinstance(value, bool) or not isinstance(value, int) or not lo <= value <= hi:
+        raise VideoError(f"{field} must be an integer in [{lo}, {hi}]")
+    return value
+
+
+def validate_layers(scene, width, height, fps):
+    width = layer_int(width, "width", 64, 8192)
+    height = layer_int(height, "height", 64, 8192)
+    fps = layer_int(fps, "fps", 1, 120)
+    if width % 2 or height % 2:
+        raise VideoError("Layered video requires even canvas dimensions")
+    frames = layer_int(scene.get("frames", fps * scene.get("duration", 4)), "frames", 1, 18000)
+    duration = frames / fps
+    layers = scene.get("layers")
+    if "media" in scene:
+        raise VideoError("Use either scene.media or scene.layers; put the background video first in layers")
+    if not isinstance(layers, list) or not 1 <= len(layers) <= 16:
+        raise VideoError("layers must contain 1 to 16 layers, ordered bottom to top")
+    for i, layer in enumerate(layers, 1):
+        try:
+            if not isinstance(layer, dict):
+                raise VideoError("layer must be an object")
+            kind = layer.get("kind", "video")
+            if kind == "video":
+                validate(layer)
+            elif kind == "pattern":
+                if layer.get("pattern") not in LAYER_PATTERNS:
+                    raise VideoError("unknown built-in test pattern")
+            else:
+                raise VideoError("layer kind must be video or pattern")
+            x = layer_int(layer.get("x", 0), "x", -8192, 8192)
+            y = layer_int(layer.get("y", 0), "y", -8192, 8192)
+            w = layer_int(layer.get("width", width), "width", 2, 8192)
+            h = layer_int(layer.get("height", height), "height", 2, 8192)
+            number(layer.get("opacity", 1), "opacity", 0, 1)
+            start = number(layer.get("start", 0), "start", 0, duration)
+            end = number(layer.get("end", duration), "end", 0, duration)
+            if start >= end:
+                raise VideoError("end must be after start")
+            if layer.get("fit", "cover") not in ("cover", "contain", "stretch"):
+                raise VideoError("fit must be cover, contain or stretch")
+            if not isinstance(layer.get("loop", True), bool):
+                raise VideoError("loop must be a boolean")
+            blend = layer.get("blend", "normal")
+            if not isinstance(blend, str) or blend not in BLENDS:
+                raise VideoError("unsupported blend mode")
+            chroma = layer.get("chroma_key")
+            if chroma is not None:
+                if not isinstance(chroma, dict) or not isinstance(chroma.get("color"), str) or not re.fullmatch(r"#[0-9a-fA-F]{6}", chroma["color"]):
+                    raise VideoError("chroma_key.color must be #RRGGBB")
+                number(chroma.get("similarity", .15), "similarity", .01, 1)
+                number(chroma.get("softness", .1), "softness", 0, 1)
+            if blend != "normal" and (x or y or w != width or h != height or start != 0 or chroma is not None or not layer.get("loop", True)):
+                raise VideoError("non-normal blend requires full canvas, start=0, loop=true and no chroma_key")
+        except (VideoError, TypeError) as exc:
+            raise VideoError(f"Layer {i}: {exc}") from exc
+    return frames
+
+
+def composite_layers(scene, project, root, work):
+    width, height, fps = (project.get(k, d) for k,d in (("width",1280),("height",720),("fps",30)))
+    frames = validate_layers(scene, width, height, fps)
+    duration = frames / fps
+    work.mkdir(parents=True, exist_ok=True)
+    background = BACKGROUNDS.get(scene.get("background", "ink"), "080d19")
+    args = [executable("ffmpeg"), "-v", "error", "-y", "-filter_complex_threads", "1",
+            "-f", "lavfi", "-i", f"color=c=0x{background}:s={width}x{height}:r={fps}"]
+    graph = ["[0:v]format=yuv444p[b0]"]
+    credits = []
+    fingerprints = [scene, width, height, fps]
+    for i, original in enumerate(scene["layers"], 1):
+        layer = dict(original)
+        kind = layer.get("kind", "video")
+        if kind == "pattern":
+            args += ["-f", "lavfi", "-i", f"{layer['pattern']}=s={width}x{height}:r={fps}"]
+        else:
+            layer["kind"] = "video"
+            meta = prepare_video(layer, root, work)
+            source = Path(layer["src"])
+            if not source.is_file():
+                raise VideoError(f"Layer {i}: missing video {source}")
+            st = source.stat()
+            fingerprints.append([str(source),st.st_size,st.st_mtime_ns])
+            if meta:
+                credits.append(dict(meta, layer=i))
+            if layer.get("loop", True):
+                args += ["-stream_loop", "-1"]
+            args += ["-i", str(source)]
+        w,h = layer.get("width",width),layer.get("height",height)
+        x,y = layer.get("x",0),layer.get("y",0)
+        start,end = layer.get("start",0),layer.get("end",duration)
+        opacity = layer.get("opacity",1)
+        fit = layer.get("fit","cover")
+        blend = layer.get("blend","normal")
+        filters = [f"fps={fps}", "format=rgba"]
+        if fit == "cover":
+            filters += [f"scale={w}:{h}:force_original_aspect_ratio=increase",f"crop={w}:{h}"]
+        elif fit == "contain":
+            filters += [f"scale={w}:{h}:force_original_aspect_ratio=decrease",
+                        f"pad={w}:{h}:(ow-iw)/2:(oh-ih)/2:color=black@0"]
+        else:
+            filters.append(f"scale={w}:{h}")
+        filters += ["setsar=1","format=rgba"]
+        chroma = layer.get("chroma_key")
+        if chroma:
+            filters.append(f"colorkey=0x{chroma['color'][1:]}:{chroma.get('similarity',.15)}:{chroma.get('softness',.1)}")
+        if blend == "normal":
+            filters += [f"colorchannelmixer=aa={opacity}",f"setpts=PTS-STARTPTS+{start}/TB"]
+        else:
+            filters += ["format=yuv444p","setpts=PTS-STARTPTS"]
+        graph.append(f"[{i}:v]"+",".join(filters)+f"[v{i}]")
+        enable = f"gte(t,{start})*lt(t,{end})"
+        if blend == "normal":
+            op = f"overlay=x={x}:y={y}:enable='{enable}':eof_action=pass:repeatlast=0:format=auto"
+        else:
+            # Convert base to the same planar format as the top input.
+            graph.append(f"[b{i-1}]format=yuv444p[c{i}]")
+            op = f"blend=all_mode={blend}:all_opacity={opacity}:enable='{enable}'"
+        base = f"b{i-1}" if blend=="normal" else f"c{i}"
+        graph.append(f"[{base}][v{i}]{op}[b{i}]")
+    graph.append(f"[b{len(scene['layers'])}]format=yuv420p[out]")
+    target = work / ("layers-"+key(fingerprints)+".mp4")
+    if not target.is_file() or not target.stat().st_size:
+        log(f"Compositing {len(scene['layers'])} video layers ({frames} frames)")
+        args += ["-filter_complex",";".join(graph),"-map","[out]","-frames:v",str(frames),
+                 "-an","-c:v","libx264","-preset","ultrafast","-crf","17",str(target)]
+        try:
+            run(args,timeout=900)
+            if not target.stat().st_size:
+                raise VideoError("Empty layered video")
+        except (VideoError,OSError):
+            target.unlink(missing_ok=True)
+            raise
+    scene.pop("layers")
+    scene["media"] = {"kind":"video","src":str(target.resolve()),"fit":"cover"}
+    return credits
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest="command", required=True)

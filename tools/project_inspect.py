@@ -112,7 +112,29 @@ def analyze(path):
                 problems.append(f"{label}: duration must be a positive integer")
         media = scene.get("media")
         media_kind, media_status, source_name, motion = "none", "none", "", "none"
-        if media is not None:
+        if "layers" in scene:
+            video_path = Path(os.environ.get("EIDOLON_VIDEO_SOURCE", str(Path(__file__).with_name("video_assets.py"))))
+            video_spec = importlib.util.spec_from_file_location("eidolon_video", video_path)
+            video = importlib.util.module_from_spec(video_spec)
+            video_spec.loader.exec_module(video)
+            try:
+                video.validate_layers(scene, width, height, fps)
+                media_kind, media_status = "layers", "ready"
+                source_name = str(len(scene["layers"])) + " layers"
+                for li, layer in enumerate(scene["layers"],1):
+                    if layer.get("kind","video") == "pattern":
+                        continue
+                    src = layer.get("src")
+                    if "search" in layer or video.allowed_url(src):
+                        media_status = "remote-video"
+                        warnings.append(f"{label} layer {li}: remote video rights and availability are unverified")
+                    else:
+                        status = _file_status(source.parent, src, problems, "media", f"{label} layer {li}")
+                        if status != "found":
+                            media_status = status
+            except (video.VideoError, TypeError, ValueError) as exc:
+                problems.append(f"{label}: {exc}")
+        elif media is not None:
             if not isinstance(media, dict):
                 problems.append(f"{label}: media must be an object")
             else:

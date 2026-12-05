@@ -271,6 +271,13 @@ def prepare(source, target, attribution_path=None, cache_dir=None):
             raise AssetError("Scene " + str(index) + " is not an object")
         if "audio" in scene:
             scene["audio"] = _absolute(scene["audio"], root)
+        if "layers" in scene:
+            try:
+                layered_credits = video.composite_layers(scene, project, root, target.parent / "video-assets")
+            except (video.VideoError, OSError, ValueError, TypeError) as exc:
+                raise AssetError(f"Scene {index + 1}: {exc}") from exc
+            credits.extend({"scene": index + 1, **meta} for meta in layered_credits)
+            continue
         media = scene.get("media")
         if not isinstance(media, dict):
             continue

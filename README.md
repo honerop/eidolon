@@ -29,6 +29,10 @@ Only the Edge provider needs an internet connection.
 
 Generate an offline instrumental soundtrack from JSON, or render the included `examples/audio-hype.json`. See [procedural audio](docs/procedural-audio.md).
 
+## Overlapping video layers
+
+Mix several videos in one scene, with opacity, chroma key, positioning, independent timing and blend modes. See [video layers](docs/video-layers.md).
+
 ## Video sourcing and montage editing
 
 See [the video montage workflow](docs/video-montage.md) for YouTube/X acquisition, YouTube search, scene detection, trim, playback speed, effects and a JSON example.

@@ -1,0 +1,71 @@
+{
+  "width": 640,
+  "height": 360,
+  "fps": 30,
+  "music_volume": 85,
+  "music": {
+    "preset": "hardstyle",
+    "bpm": 180,
+    "drop_beat": 3,
+    "drive": 0.9
+  },
+  "scenes": [
+    {
+      "frames": 90,
+      "background": "ink",
+      "layers": [
+        {
+          "kind": "pattern",
+          "pattern": "testsrc2"
+        },
+        {
+          "kind": "pattern",
+          "pattern": "smptebars",
+          "opacity": 0.4,
+          "start": 1,
+          "x": 80,
+          "y": 50,
+          "width": 480,
+          "height": 260
+        }
+      ],
+      "elements": [
+        {
+          "kind": "text",
+          "value": "DOUBLE EXPOSURE",
+          "x": 30,
+          "y": 320,
+          "font_size": 50,
+          "fill": "white",
+          "weight": "bold"
+        }
+      ]
+    },
+    {
+      "frames": 90,
+      "layers": [
+        {
+          "kind": "pattern",
+          "pattern": "testsrc2"
+        },
+        {
+          "kind": "pattern",
+          "pattern": "rgbtestsrc",
+          "blend": "screen",
+          "opacity": 0.6
+        }
+      ],
+      "elements": [
+        {
+          "kind": "text",
+          "value": "SCREEN BLEND",
+          "x": 30,
+          "y": 320,
+          "font_size": 50,
+          "fill": "white",
+          "weight": "bold"
+        }
+      ]
+    }
+  ]
+}
